@@ -2,6 +2,8 @@
 
 Static dashboard for SGLang Ascend model coverage. This repository contains the GitHub Pages frontend and published data consumed by it.
 
+The SGLang Ascend diffusion model support matrix is available on the [dashboard page](https://e-martirosian.github.io/sm-dashboard/).
+
 The inventory is intentionally empty until the testing service exports real data. No model or test result is fabricated.
 
 ## Data layout
