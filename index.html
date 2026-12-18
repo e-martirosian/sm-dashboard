@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Diffusion model support and test coverage across Ascend hardware">
+  <title>Diffusion Model Support Matrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=diffusion-matrix-52">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Diffusion Model Support Matrix home">
+      <span><strong>Diffusion Model Support Matrix</strong><small>SGLang Ascend</small></span>
+    </a>
+    <label class="hardware-control"><span class="sr-only">Ascend hardware</span>
+      <select id="hardware-select" aria-label="Filter by Ascend hardware">
+        <option value="A5">Ascend A5</option>
+        <option value="A3" selected>Ascend A3</option>
+        <option value="A2">Ascend A2</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="page-shell">
+    <section class="stats-grid" aria-label="Coverage summary">
+      <article class="stat-card"><span class="stat-label">Total models</span><strong id="stat-total">—</strong></article>
+      <article class="stat-card"><span class="stat-label">Passed models</span><strong class="tone-working" id="stat-working">—</strong></article>
+      <article class="stat-card"><span class="stat-label">Failed models</span><strong class="tone-failing" id="stat-failing">—</strong></article>
+      <article class="stat-card"><span class="stat-label">Partial models</span><strong class="tone-partial" id="stat-partial">—</strong></article>
+      <article class="stat-card"><span class="stat-label">Untested models</span><strong class="tone-untested" id="stat-untested">—</strong></article>
+    </section>
+
+    <section class="matrix-panel">
+      <div class="matrix-controls">
+        <div class="filter-row" aria-label="Status filters">
+          <label class="filter-chip"><input type="checkbox" data-status="working" checked><span class="filter-dot working"></span>Passed</label>
+          <label class="filter-chip"><input type="checkbox" data-status="failing" checked><span class="filter-dot failing"></span>Failed</label>
+          <label class="filter-chip"><input type="checkbox" data-status="partial" checked><span class="filter-dot partial"></span>Partial</label>
+          <label class="filter-chip"><input type="checkbox" data-status="untested" checked><span class="filter-dot untested"></span>Untested</label>
+        </div>
+        <label class="search-box"><svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><circle cx="8.8" cy="8.8" r="5.8"></circle><path d="m13.2 13.2 4 4"></path></svg><input id="search-input" type="search" placeholder="Search models or test cases…" autocomplete="off"></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <colgroup><col class="col-organization"><col class="col-model"><col class="col-task"><col class="col-updated"><col class="col-status"></colgroup>
+          <thead><tr><th>Organization</th><th>Model</th><th>Task</th><th>Updated</th><th>Status</th></tr></thead>
+          <tbody id="model-table"><tr><td colspan="5" class="empty-cell">Loading model inventory…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="load-error" class="notice error-notice" hidden></div>
+    </section>
+
+    <footer class="page-footer"><span>Diffusion Model Support Matrix</span><span>Data is loaded from this repository · <a href="https://github.com/e-martirosian/sm-dashboard">Source on GitHub</a></span></footer>
+  </main>
+  <script src="./assets/js/app.js?v=diffusion-matrix-49" defer></script>
+</body>
+</html>
