@@ -1979,19 +1979,22 @@ tbody tr:hover,#model-table tr:hover,.history-heading:hover{background:#F0F1F2 !
 .stats-grid .stat-card:nth-child(5):before{background:#D18B00 !important}
 
 
-/* Keep Task, Updated, and Status headers and cells on the same center axis. */
-.matrix-panel .table-wrap thead th:nth-child(3),
+/* Keep Updated and Status centered; Task is left-aligned. */
 .matrix-panel .table-wrap thead th:nth-child(4),
 .matrix-panel .table-wrap thead th:nth-child(5),
-.matrix-panel .table-wrap tbody#model-table td:nth-child(3),
 .matrix-panel .table-wrap tbody#model-table td.date-column,
 .matrix-panel .table-wrap tbody#model-table td.results-column{
   text-align:center !important;
+}
+.matrix-panel .table-wrap thead th:nth-child(3),
+.matrix-panel .table-wrap tbody#model-table td:nth-child(3){
+  text-align:left !important;
 }
 .matrix-panel .table-wrap tbody#model-table td:nth-child(3) .task-link{
   display:inline-block;
 }
 .matrix-panel .table-wrap tbody#model-table td.results-column .results-cell{
+  justify-content:center;
   text-align:center !important;
 }
 
