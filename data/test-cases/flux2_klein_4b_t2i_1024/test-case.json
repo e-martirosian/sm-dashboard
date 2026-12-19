@@ -32,5 +32,12 @@
       "serve_args": ""
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "local",
+      "path": "runs/local/public_result.json",
+      "timestamp": "2026-12-19T01:55:38.798014+00:00",
+      "hardware": "a3"
+    }
+  ]
 }

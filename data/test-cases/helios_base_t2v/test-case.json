@@ -34,5 +34,12 @@
       "serve_args": "--tp-size 4 --sp-degree 1"
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "weekly_w0_bin0_a3_g14",
+      "path": "runs/weekly_w0_bin0_a3_g14/public_result.json",
+      "timestamp": "2026-12-19T06:23:42Z",
+      "hardware": "a3"
+    }
+  ]
 }

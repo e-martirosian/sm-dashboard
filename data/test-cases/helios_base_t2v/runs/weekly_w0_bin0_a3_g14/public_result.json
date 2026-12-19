@@ -1,0 +1,24 @@
+{
+  "run_id": "weekly_w0_bin0_a3_g14",
+  "timestamp": "2026-12-19T06:23:42Z",
+  "hardware_profile": "a3",
+  "frameworks": [
+    "sglang"
+  ],
+  "results": [
+    {
+      "case_id": "helios_base_t2v",
+      "framework": "sglang",
+      "mode": "txt2vid",
+      "model": null,
+      "latency_s": null,
+      "num_frames": null,
+      "num_steps": null,
+      "error": "Execution failed (crash before run JSON written)",
+      "hardware": "a3",
+      "status": "failed"
+    }
+  ],
+  "public_sanitized_at": "2026-12-19T12:21:57Z",
+  "_synthetic_failure": true
+}

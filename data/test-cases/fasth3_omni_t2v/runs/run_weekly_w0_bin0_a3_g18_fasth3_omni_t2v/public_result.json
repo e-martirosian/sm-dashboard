@@ -1,0 +1,24 @@
+{
+  "run_id": "run_weekly_w0_bin0_a3_g18_fasth3_omni_t2v",
+  "timestamp": "2026-12-19T11:08:04Z",
+  "hardware_profile": "a3",
+  "frameworks": [
+    "sglang"
+  ],
+  "results": [
+    {
+      "case_id": "fasth3_omni_t2v",
+      "framework": "sglang",
+      "mode": "txt2vid",
+      "model": null,
+      "latency_s": null,
+      "num_frames": null,
+      "num_steps": null,
+      "error": "RuntimeError: Error executing request None: MiniMax H3 deferred attention requires video_sparse_attn_h3, but selected torch_sdpa\u001b[0;0m",
+      "hardware": "a3",
+      "status": "failed"
+    }
+  ],
+  "public_sanitized_at": "2026-12-19T12:21:57Z",
+  "_synthetic_failure": true
+}

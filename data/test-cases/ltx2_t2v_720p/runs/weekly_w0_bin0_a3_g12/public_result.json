@@ -1,0 +1,24 @@
+{
+  "run_id": "weekly_w0_bin0_a3_g12",
+  "timestamp": "2026-12-19T04:46:16Z",
+  "hardware_profile": "a3",
+  "frameworks": [
+    "sglang"
+  ],
+  "results": [
+    {
+      "case_id": "ltx2_t2v_720p",
+      "framework": "sglang",
+      "mode": "txt2vid",
+      "model": null,
+      "latency_s": null,
+      "num_frames": null,
+      "num_steps": null,
+      "error": "Execution failed (crash before run JSON written)",
+      "hardware": "a3",
+      "status": "failed"
+    }
+  ],
+  "public_sanitized_at": "2026-12-19T12:21:57Z",
+  "_synthetic_failure": true
+}

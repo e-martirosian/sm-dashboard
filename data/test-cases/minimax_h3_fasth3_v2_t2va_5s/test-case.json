@@ -89,10 +89,6 @@
     },
     "vllm-omni": {
       "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FASTVIDEO_VSA --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04",
-      "extra_env_keys": [
-        "VLLM_WORKER_MULTIPROC_METHOD",
-        "VLLM_OMNI_VIDEO_SYNC_TIMEOUT"
-      ],
       "command_profiles": {
         "b300-usp4-vsa-a2a": {
           "description": "B300: default plus --ulysses-a2a-permute (copy-engine Ulysses exchange, vllm-omni #9922).",
@@ -124,14 +120,6 @@
       }
     },
     "fastvideo": {
-      "extra_env_keys": [
-        "FASTVIDEO_MINIMAX_H3_EXACT_KERNELS",
-        "FASTVIDEO_H3_VAE_TILE_PARALLEL",
-        "FASTVIDEO_ULYSSES_A2A",
-        "FASTVIDEO_MINIMAX_H3_FUSIONS",
-        "FASTVIDEO_MINIMAX_H3_FA4_PACKED_VARLEN",
-        "FASTVIDEO_H3_VSA_HEADS_FIRST_TILE"
-      ],
       "command_profiles": {
         "default": {
           "description": "Hopper (H200): the checkpoint's trained VSA (0.8, 64-token tiles) on the ThunderKittens sm_90a kernel, Ulysses 4, DiT FSDP-sharded, text encoder and VAEs resident, eager with #1930's bit-exact kernels...",
@@ -150,5 +138,12 @@
       }
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "weekly_w0_bin0_a3_g5",
+      "path": "runs/weekly_w0_bin0_a3_g5/public_result.json",
+      "timestamp": "2026-12-19T01:53:24Z",
+      "hardware": "a3"
+    }
+  ]
 }

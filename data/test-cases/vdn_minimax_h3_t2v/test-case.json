@@ -34,5 +34,18 @@
       "serve_args": ""
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "run_weekly_w0_bin0_a3_g13_vdn_minimax_h3_t2v",
+      "path": "runs/run_weekly_w0_bin0_a3_g13_vdn_minimax_h3_t2v/public_result.json",
+      "timestamp": "2026-12-19T04:52:29Z",
+      "hardware": "a3"
+    },
+    {
+      "run_id": "local",
+      "path": "runs/local/public_result.json",
+      "timestamp": "2026-12-19T04:46:36.564240+00:00",
+      "hardware": "a3"
+    }
+  ]
 }

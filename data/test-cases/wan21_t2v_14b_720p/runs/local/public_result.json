@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-12-19T11:08:57.889966+00:00",
+  "run_id": "local",
+  "benchmark_modes": [
+    "single_e2e",
+    "throughput"
+  ],
+  "requested_sglang_profile": "auto",
+  "request_inputs": "distinct-per-request",
+  "torch_compile_disabled": false,
+  "commit_sha": "dba232ca73d8ad3e9836239b5ff35ec2d8488d81",
+  "hardware": {
+    "profile": "a3"
+  },
+  "sglang_runtime": {
+    "package_version": "1.0.1.dev2476+g25f3a2c04",
+    "git_commit": "25f3a2c048b130985f2c90342fcb4c61f66a224f"
+  },
+  "framework_runtime": {
+    "install_specs": {
+      "vllm": "vllm==0.18.0",
+      "vllm_omni": "vllm-omni==0.18.0",
+      "lightx2v": "git+https://github.com/ModelTC/LightX2V.git@7efd05f8e1425b83321fd4f1cef779ef6504076f",
+      "lightx2v_flash_attn": "flash-attn==2.8.3",
+      "lightx2v_flash_attn3": "",
+      "lightx2v_fa3_hf_repo": "varunneal/flash-attention-3",
+      "lightx2v_fa3_hf_revision": "de87b9b5af06dd9984df595bef90b2eba44b181a",
+      "lightx2v_fa3_hf_subdir": "build/torch28-cxx11-cu128-x86_64-linux/flash_attention_3",
+      "lightx2v_flashinfer": "flashinfer-python==0.6.11",
+      "trtllm": "tensorrt-llm==1.3.0rc18",
+      "fastvideo": "https://github.com/hao-ai-lab/FastVideo.git@main",
+      "torch_cuda_arch_list": ""
+    },
+    "launchers": {
+      "vllm_omni_server_bin": "vllm",
+      "vllm_omni_required_help_args": "--omni",
+      "trtllm_visual_server_bin": "trtllm-serve"
+    },
+    "vllm-omni": {
+      "packages": {}
+    },
+    "lightx2v": {
+      "packages": {}
+    },
+    "trtllm-visual": {
+      "packages": {}
+    },
+    "comfyui": {
+      "packages": {}
+    },
+    "fastvideo": {
+      "packages": {}
+    }
+  },
+  "results": [
+    {
+      "case_id": "wan21_t2v_14b_720p",
+      "framework": "sglang",
+      "mode": "single_e2e",
+      "model": "Wan-AI/Wan2.1-T2V-14B-Diffusers",
+      "task": "text-to-video",
+      "width": 1280,
+      "height": 720,
+      "num_frames": 81,
+      "fps": 16,
+      "num_inference_steps": 30,
+      "guidance_scale": 5.0,
+      "guidance_scale_2": null,
+      "true_cfg_scale": null,
+      "negative_prompt_set": false,
+      "num_gpus": 4,
+      "latency_s": 675.367,
+      "status": "ok",
+      "error_summary": null,
+      "framework_metadata": {
+        "profile": null,
+        "profile_request": "auto",
+        "profile_source": "inline",
+        "hardware": null,
+        "hardware_candidates": [],
+        "sglang_profile": null,
+        "sglang_profile_request": "auto",
+        "sglang_profile_source": "inline",
+        "extra_env_keys": []
+      },
+      "metrics": {
+        "client_latency_s": 675.367,
+        "client_latency_min_s": 674.286,
+        "client_latency_max_s": 676.447,
+        "measured_repeats": 2,
+        "server_latency_note": "skipped: one extra 675s request is too much to spend on an annotation (limit 120s)",
+        "latency_samples_s": [
+          674.286,
+          676.447
+        ],
+        "latency_spread_pct": 0.3,
+        "warmup_latencies_s": [
+          75.206,
+          71.159,
+          71.195
+        ],
+        "server_startup_s": 129.28,
+        "warmup_s": 217.56
+      }
+    }
+  ],
+  "throughput_results": []
+}

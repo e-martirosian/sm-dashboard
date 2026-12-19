@@ -44,5 +44,18 @@
       "serve_args": "--model-type diffusion --warmup-mode server --tp-size 4 --sp-degree 1 --dit-cpu-offload false --component-residency text_encoder=layerwise-offload --component-attention-backends transformer=video_sparse_attn_h3 --enable-torch-compile false"
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "run_weekly_w0_bin0_a3_g18_fasth3_omni_t2v",
+      "path": "runs/run_weekly_w0_bin0_a3_g18_fasth3_omni_t2v/public_result.json",
+      "timestamp": "2026-12-19T11:08:04Z",
+      "hardware": "a3"
+    },
+    {
+      "run_id": "local",
+      "path": "runs/local/public_result.json",
+      "timestamp": "2026-12-19T10:55:55.035987+00:00",
+      "hardware": "a3"
+    }
+  ]
 }

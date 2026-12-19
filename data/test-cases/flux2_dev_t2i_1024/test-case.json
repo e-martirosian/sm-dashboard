@@ -42,5 +42,18 @@
       }
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "run_weekly_w0_bin0_a3_g7_flux2_dev_t2i_1024",
+      "path": "runs/run_weekly_w0_bin0_a3_g7_flux2_dev_t2i_1024/public_result.json",
+      "timestamp": "2026-12-19T01:54:45Z",
+      "hardware": "a3"
+    },
+    {
+      "run_id": "local",
+      "path": "runs/local/public_result.json",
+      "timestamp": "2026-12-19T01:54:41.286602+00:00",
+      "hardware": "a3"
+    }
+  ]
 }

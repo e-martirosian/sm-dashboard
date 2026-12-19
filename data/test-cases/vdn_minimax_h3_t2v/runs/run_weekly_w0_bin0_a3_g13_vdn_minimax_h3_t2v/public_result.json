@@ -1,0 +1,24 @@
+{
+  "run_id": "run_weekly_w0_bin0_a3_g13_vdn_minimax_h3_t2v",
+  "timestamp": "2026-12-19T04:52:29Z",
+  "hardware_profile": "a3",
+  "frameworks": [
+    "sglang"
+  ],
+  "results": [
+    {
+      "case_id": "vdn_minimax_h3_t2v",
+      "framework": "sglang",
+      "mode": "txt2vid",
+      "model": null,
+      "latency_s": null,
+      "num_frames": null,
+      "num_steps": null,
+      "error": "ValueError: field num_frames is declared with init=False, it cannot be specified with replace()\u001b[0;0m",
+      "hardware": "a3",
+      "status": "failed"
+    }
+  ],
+  "public_sanitized_at": "2026-12-19T12:21:57Z",
+  "_synthetic_failure": true
+}

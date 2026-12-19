@@ -34,5 +34,12 @@
       "serve_args": ""
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run_id": "weekly_w0_bin0_a3_g15",
+      "path": "runs/weekly_w0_bin0_a3_g15/public_result.json",
+      "timestamp": "2026-12-19T07:54:19Z",
+      "hardware": "a3"
+    }
+  ]
 }
