@@ -1,0 +1,154 @@
+{
+  "id": "minimax_h3_fasth3_v2_t2va_5s",
+  "model_id": "fastvideo-fasth3-8-step-v2",
+  "model": "FastVideo/FastVideo-FastH3-8-Step-V2",
+  "task": "text-to-video",
+  "label": "FastH3 8-Step V2 T2V+A (distilled)",
+  "configuration": {
+    "throughput": false,
+    "semantics": "Distilled checkpoint with trained VSA sparsity -- a lossy class under this benchmark's policy, compared as its own case because every framework serves the SAME checkpoint under the contract it declares in fastvideo_inference.json: eight DiT forwards on the rungs [999, 874, 749, 624, 500, 375, 250, 125], video/audio shift 10/3, guidance 1, 80% VSA sparsity at 64-token tiles. Not part of the lossless headline. This is the few-step, four-GPU regime where per-request fixed cost (text encode, VAE decode, MP4 encode) is a large share of latency, which the 50-step two-GPU H3 case cannot show.",
+    "prompt": "At night, while their owner sleeps in a bedroom, three cats march in loudly playing tiny brass instruments, then abruptly file out.",
+    "width": 1344,
+    "height": 768,
+    "num_frames": 124,
+    "seed": 1101,
+    "num_gpus": 4,
+    "fps": 24,
+    "num_inference_steps": 8,
+    "benchmark": {
+      "warmup": {
+        "num_inference_steps": 8
+      }
+    },
+    "framework_request_extra": {
+      "sglang": {
+        "task": "t2va",
+        "conditions": [],
+        "target": {
+          "short_edge": 768,
+          "aspect_ratio": "16:9",
+          "duration_seconds": 5.0
+        },
+        "flow_shift": 10.0,
+        "audio_flow_shift": 3.0,
+        "num_frames": null,
+        "fps": null,
+        "num_inference_steps": 8,
+        "x264_preset": "ultrafast",
+        "output_compression": 63
+      },
+      "vllm-omni": {
+        "extra_params": {
+          "task": "t2va",
+          "duration": 5.0,
+          "audio_flow_shift": 3.0,
+          "aspect_ratio": "16:9",
+          "preencode_mp4": true
+        },
+        "flow_shift": 10.0,
+        "guidance_scale": 1.0
+      },
+      "fastvideo": {
+        "task": "t2va",
+        "num_inference_steps": 9,
+        "guidance_scale": 1.0
+      }
+    },
+    "model_revision": "71a17d72c58ce3eeec418144de2a5a2090cb4c04",
+    "report_framework_statuses": {
+      "lightx2v": "unsupported",
+      "trtllm-visual": "unsupported",
+      "diffusers": "unsupported",
+      "comfyui": "no_profile"
+    },
+    "report_framework_reasons": {
+      "lightx2v": "Checked 2026-10-08 against LightX2V main 0c2edc12 (2026-10-05): LightX2V cannot serve this checkpoint under its trained contract (fastvideo_inference.json). V2 is trained for VIDEO_SPARSE_ATTN_H3 at 0.8 sparsity on 64-token tiles, and LightX2V has no VSA backend (its sparse attentions -- Sparge, SVG, radial, NBHD, Sol-Attn, sparse Sage/FA4 -- are other methods; dense attention would run a different model). Its H3 scheduler builds only a uniform shifted grid from infer_steps, so the explicit rungs [999, 874, ..., 125] cannot be given (an 8-step grid starts at 1000). LightX2V's own few-step H3 paths (configs/minimax_h3/dmd/: 4- and 8-step LoRAs on the base checkpoint, mostly FP8/INT8) are a different distillation, not this checkpoint, and are not substituted.",
+      "trtllm-visual": "trtllm-visual's tracked scope in this harness is image cases; H3 is a video+audio model.",
+      "diffusers": "MiniMax-H3 is integrated as Modular Diffusers blocks only (no DiffusionPipeline), and only via an unmerged PR (huggingface/diffusers#14355 -- pip install git+.../diffusers.git@refs/pull/14355/head). Not a servable baseline path today.",
+      "comfyui": "Comfy-Org/workflow_templates templates/video_fastvideo_fasth3_t2v.json exists (since 2026-09-22), but it runs int8 dense attention and VSA keeping 10% of tiles from step 0.2 -- a different numeric class and a different sparsity from the case's BF16 VSA at the trained 80% (64-token tiles). Re-checked 2026-10-22."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 4 --component-attention-backends transformer=video_sparse_attn_h3 --performance-mode speed --enable-torch-compile false --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04",
+      "command_profiles": {
+        "default": {
+          "description": "sglang's FastH3 8-Step V2 path: VSA-H3 at the checkpoint's 0.8 for the transformer, selected explicitly; Ulysses 4, resident (speed), eager.",
+          "sglang_ref": "origin/main 6576e50cd5 (FastH3 V2 support merged as sgl-project/sglang#37662)",
+          "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 4 --component-attention-backends transformer=video_sparse_attn_h3 --performance-mode speed --enable-torch-compile false --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04"
+        },
+        "cand-a3-tp4": {
+          "description": "First Ascend (a3) draft: 4 cards, tensor-parallel 4 (Ulysses disabled on NPU), VSA-H3 kept, resident (speed), eager.",
+          "sglang_ref": "origin/main 6576e50cd5 (FastH3 V2 support merged as sgl-project/sglang#37662)",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 4  --component-attention-backends transformer=video_sparse_attn_h3 --performance-mode speed --enable-torch-compile false --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04",
+          "hardware": [
+            "a3"
+          ]
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FASTVIDEO_VSA --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04",
+      "extra_env_keys": [
+        "VLLM_WORKER_MULTIPROC_METHOD",
+        "VLLM_OMNI_VIDEO_SYNC_TIMEOUT"
+      ],
+      "command_profiles": {
+        "b300-usp4-vsa-a2a": {
+          "description": "B300: default plus --ulysses-a2a-permute (copy-engine Ulysses exchange, vllm-omni #9922).",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FASTVIDEO_VSA --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04 --ulysses-a2a-permute",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "vLLM-Omni's FastH3 8-Step V2 recipe: USP 4, VAE tile patch parallel 4, FASTVIDEO_VSA (fastvideo-kernel, vllm-omni's `vsa` extra).",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FASTVIDEO_VSA --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04"
+        },
+        "cudnn-vsa-candidate": {
+          "description": "Candidate from the current FastH3 V2 recipe (fasth3-8step-8gpu.yaml) scaled to four GPUs. Never selected: no hardware tag.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --use-hsdp --text-encoder-tp-size 4 --vae-patch-parallel-size 4 --vae-use-tiling --enforce-eager --diffusion-attention-config {\"default\":{\"backend\":\"FASTVIDEO_VSA\",\"fastvideo_vsa_provider\":\"cudnn\"}}"
+        },
+        "cand-cudnn-vsa": {
+          "description": "FASTVIDEO_VSA on the recipe's cuDNN provider, without HSDP or enforce-eager, static compile. Never selected on its own: A/B arm.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-config {\"default\":{\"backend\":\"FASTVIDEO_VSA\",\"fastvideo_vsa_provider\":\"cudnn\"}} --no-diffusion-compile-dynamic --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04"
+        },
+        "cand-nocompdyn": {
+          "description": "default plus --no-diffusion-compile-dynamic. Never selected on its own: A/B arm.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FASTVIDEO_VSA --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04 --no-diffusion-compile-dynamic"
+        },
+        "cand-a2a-permute": {
+          "description": "default plus --ulysses-a2a-permute (copy-engine Ulysses exchange). Never selected on its own: A/B arm.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FASTVIDEO_VSA --revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04 --ulysses-a2a-permute"
+        }
+      }
+    },
+    "fastvideo": {
+      "extra_env_keys": [
+        "FASTVIDEO_MINIMAX_H3_EXACT_KERNELS",
+        "FASTVIDEO_H3_VAE_TILE_PARALLEL",
+        "FASTVIDEO_ULYSSES_A2A",
+        "FASTVIDEO_MINIMAX_H3_FUSIONS",
+        "FASTVIDEO_MINIMAX_H3_FA4_PACKED_VARLEN",
+        "FASTVIDEO_H3_VSA_HEADS_FIRST_TILE"
+      ],
+      "command_profiles": {
+        "default": {
+          "description": "Hopper (H200): the checkpoint's trained VSA (0.8, 64-token tiles) on the ThunderKittens sm_90a kernel, Ulysses 4, DiT FSDP-sharded, text encoder and VAEs resident, eager with #1930's bit-exact kernels...",
+          "serve_args": "--generator.revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04 --generator.engine.use_fsdp_inference true --generator.engine.parallelism.tp_size 1 --generator.engine.parallelism.sp_size 4 --generator.engine.offload.dit false --generator.engine.offload.dit_layerwise false --generator.engine.offload.text_encoder false --generator.engine.offload.image_encoder false --generator.engine.offload.vae false --generator.engine.offload.lazy_module_load false --generator.engine.compile.enabled false --generator.engine.compile.vae_enabled false --generator.pipeline.workload_type t2v --generator.pipeline.experimental.attention_backend VIDEO_SPARSE_ATTN_H3 --generator.pipeline.experimental.VSA_sparsity 0.8 --generator.pipeline.experimental.VSA_tile_size 64 --generator.pipeline.experimental.inference_torch_compile false --generator.pipeline.experimental.h3_sequential_load false --generator.pipeline.experimental.vae_parallel_decode true --generator.pipeline.experimental.vae_parallel_decode_strategy gather"
+        },
+        "blackwell-4gpu": {
+          "description": "Datacenter Blackwell: the sm_100a VSA kernel FastVideo measures on GB200, FA4, Ulysses 4, DiT replicated, everything resident, regional DiT compile on the compile-safe sm_100a tile-64 route.",
+          "serve_args": "--generator.revision 71a17d72c58ce3eeec418144de2a5a2090cb4c04 --generator.engine.use_fsdp_inference false --generator.engine.parallelism.tp_size 1 --generator.engine.parallelism.sp_size 4 --generator.engine.offload.dit false --generator.engine.offload.dit_layerwise false --generator.engine.offload.text_encoder false --generator.engine.offload.image_encoder false --generator.engine.offload.vae false --generator.engine.offload.lazy_module_load false --generator.engine.compile.enabled false --generator.engine.compile.vae_enabled false --generator.pipeline.workload_type t2v --generator.pipeline.experimental.attention_backend VIDEO_SPARSE_ATTN_H3 --generator.pipeline.experimental.VSA_sparsity 0.8 --generator.pipeline.experimental.VSA_tile_size 64 --generator.pipeline.experimental.inference_torch_compile true --generator.pipeline.experimental.h3_sequential_load false --generator.pipeline.experimental.vae_parallel_decode true --generator.pipeline.experimental.vae_parallel_decode_strategy gather",
+          "hardware": [
+            "b200",
+            "b300",
+            "gb200",
+            "gb300"
+          ]
+        }
+      }
+    }
+  },
+  "runs": []
+}

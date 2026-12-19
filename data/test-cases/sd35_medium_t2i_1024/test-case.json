@@ -1,0 +1,36 @@
+{
+  "id": "sd35_medium_t2i_1024",
+  "model_id": "stable-diffusion-3-5-medium",
+  "model": "stabilityai/stable-diffusion-3.5-medium",
+  "task": "text-to-image",
+  "label": "Stable Diffusion 3.5 medium",
+  "configuration": {
+    "prompt": "A cinematic shot of a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 30,
+    "guidance_scale": 1.0,
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": ""
+    }
+  },
+  "runs": []
+}

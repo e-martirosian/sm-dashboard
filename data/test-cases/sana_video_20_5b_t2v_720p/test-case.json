@@ -1,0 +1,38 @@
+{
+  "id": "sana_video_20_5b_t2v_720p",
+  "model_id": "sana-video-2-0-5b-720p",
+  "model": "Efficient-Large-Model/SANA-Video_2.0_5B_720p",
+  "task": "text-to-video",
+  "label": "SANA-Video 2.0 5B 720p",
+  "configuration": {
+    "prompt": "A slow camera pan across a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1280,
+    "height": 736,
+    "num_frames": 121,
+    "fps": 24,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 50,
+    "guidance_scale": 8.0,
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": ""
+    }
+  },
+  "runs": []
+}

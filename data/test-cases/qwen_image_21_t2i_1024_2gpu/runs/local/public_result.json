@@ -1,0 +1,287 @@
+{
+  "timestamp": "2026-12-19T00:11:05.806560+00:00",
+  "run_id": "local",
+  "benchmark_modes": [
+    "single_e2e",
+    "throughput"
+  ],
+  "requested_sglang_profile": "auto",
+  "request_inputs": "distinct-per-request",
+  "torch_compile_disabled": false,
+  "commit_sha": "dba232ca73d8ad3e9836239b5ff35ec2d8488d81",
+  "hardware": {
+    "profile": "a3"
+  },
+  "sglang_runtime": {
+    "package_version": "1.0.1.dev2476+g25f3a2c04",
+    "git_commit": "25f3a2c048b130985f2c90342fcb4c61f66a224f"
+  },
+  "framework_runtime": {
+    "install_specs": {
+      "vllm": "vllm==0.18.0",
+      "vllm_omni": "vllm-omni==0.18.0",
+      "lightx2v": "git+https://github.com/ModelTC/LightX2V.git@7efd05f8e1425b83321fd4f1cef779ef6504076f",
+      "lightx2v_flash_attn": "flash-attn==2.8.3",
+      "lightx2v_flash_attn3": "",
+      "lightx2v_fa3_hf_repo": "varunneal/flash-attention-3",
+      "lightx2v_fa3_hf_revision": "de87b9b5af06dd9984df595bef90b2eba44b181a",
+      "lightx2v_fa3_hf_subdir": "build/torch28-cxx11-cu128-x86_64-linux/flash_attention_3",
+      "lightx2v_flashinfer": "flashinfer-python==0.6.11",
+      "trtllm": "tensorrt-llm==1.3.0rc18",
+      "fastvideo": "https://github.com/hao-ai-lab/FastVideo.git@main",
+      "torch_cuda_arch_list": ""
+    },
+    "launchers": {
+      "vllm_omni_server_bin": "vllm",
+      "vllm_omni_required_help_args": "--omni",
+      "trtllm_visual_server_bin": "trtllm-serve"
+    },
+    "vllm-omni": {
+      "packages": {}
+    },
+    "lightx2v": {
+      "packages": {}
+    },
+    "trtllm-visual": {
+      "packages": {}
+    },
+    "comfyui": {
+      "packages": {}
+    },
+    "fastvideo": {
+      "packages": {}
+    }
+  },
+  "results": [
+    {
+      "case_id": "qwen_image_21_t2i_1024",
+      "framework": "sglang",
+      "mode": "single_e2e",
+      "model": "Qwen/Qwen-Image-2.1",
+      "task": "text-to-image",
+      "width": 1024,
+      "height": 1024,
+      "num_frames": null,
+      "fps": null,
+      "num_inference_steps": 40,
+      "guidance_scale": 1.0,
+      "guidance_scale_2": null,
+      "true_cfg_scale": null,
+      "negative_prompt_set": false,
+      "num_gpus": 1,
+      "latency_s": 13.305,
+      "status": "ok",
+      "error_summary": null,
+      "framework_metadata": {
+        "profile": "default",
+        "profile_request": "auto",
+        "profile_source": "default",
+        "hardware": null,
+        "hardware_candidates": [
+          "a3"
+        ],
+        "sglang_profile": "default",
+        "sglang_profile_request": "auto",
+        "sglang_profile_source": "default",
+        "extra_env_keys": [],
+        "sglang_ref": "current-main"
+      },
+      "metrics": {
+        "client_latency_s": 13.305,
+        "client_latency_min_s": 13.298,
+        "client_latency_max_s": 13.31,
+        "measured_repeats": 5,
+        "server_latency_note": "failed: 400 Client Error: Bad Request for url: http://127.0.0.1:45001/v1/images/generations -- {\"detail\":\"perf_dump_path must stay within the server output directory (outputs/)\"}",
+        "latency_samples_s": [
+          13.309,
+          13.305,
+          13.31,
+          13.298,
+          13.303
+        ],
+        "latency_spread_pct": 0.1,
+        "warmup_latencies_s": [
+          1.388,
+          1.346
+        ],
+        "warmup_steady_latencies_s": [
+          13.305,
+          13.306
+        ],
+        "server_startup_s": 41.58,
+        "warmup_s": 29.38
+      }
+    },
+    {
+      "case_id": "qwen_image_21_t2i_1024_2gpu",
+      "framework": "sglang",
+      "mode": "single_e2e",
+      "model": "Qwen/Qwen-Image-2.1",
+      "task": "text-to-image",
+      "width": 1024,
+      "height": 1024,
+      "num_frames": null,
+      "fps": null,
+      "num_inference_steps": 40,
+      "guidance_scale": 1.0,
+      "guidance_scale_2": null,
+      "true_cfg_scale": null,
+      "negative_prompt_set": false,
+      "num_gpus": 2,
+      "latency_s": 8.138,
+      "status": "ok",
+      "error_summary": null,
+      "framework_metadata": {
+        "profile": "default",
+        "profile_request": "auto",
+        "profile_source": "default",
+        "hardware": null,
+        "hardware_candidates": [
+          "a3"
+        ],
+        "sglang_profile": "default",
+        "sglang_profile_request": "auto",
+        "sglang_profile_source": "default",
+        "extra_env_keys": [],
+        "sglang_ref": "current-main"
+      },
+      "metrics": {
+        "client_latency_s": 8.138,
+        "client_latency_min_s": 8.132,
+        "client_latency_max_s": 8.138,
+        "measured_repeats": 5,
+        "server_latency_note": "failed: 400 Client Error: Bad Request for url: http://127.0.0.1:45001/v1/images/generations -- {\"detail\":\"perf_dump_path must stay within the server output directory (outputs/)\"}",
+        "latency_samples_s": [
+          8.134,
+          8.138,
+          8.138,
+          8.132,
+          8.138
+        ],
+        "latency_spread_pct": 0.1,
+        "warmup_latencies_s": [
+          1.005,
+          0.958
+        ],
+        "warmup_steady_latencies_s": [
+          8.135,
+          8.14
+        ],
+        "server_startup_s": 50.9,
+        "warmup_s": 18.27
+      }
+    },
+    {
+      "case_id": "qwen_image_21_edit_1024",
+      "framework": "sglang",
+      "mode": "single_e2e",
+      "model": "Qwen/Qwen-Image-2.1",
+      "task": "image-edit",
+      "width": 1024,
+      "height": 1024,
+      "num_frames": null,
+      "fps": null,
+      "num_inference_steps": 40,
+      "guidance_scale": 1.0,
+      "guidance_scale_2": null,
+      "true_cfg_scale": null,
+      "negative_prompt_set": false,
+      "num_gpus": 1,
+      "latency_s": 16.516,
+      "status": "ok",
+      "error_summary": null,
+      "framework_metadata": {
+        "profile": "default",
+        "profile_request": "auto",
+        "profile_source": "default",
+        "hardware": null,
+        "hardware_candidates": [
+          "a3"
+        ],
+        "sglang_profile": "default",
+        "sglang_profile_request": "auto",
+        "sglang_profile_source": "default",
+        "extra_env_keys": [],
+        "sglang_ref": "current-main"
+      },
+      "metrics": {
+        "client_latency_s": 16.516,
+        "client_latency_min_s": 16.503,
+        "client_latency_max_s": 16.532,
+        "measured_repeats": 5,
+        "server_latency_note": "failed: 400 Client Error: Bad Request for url: http://127.0.0.1:45001/v1/images/edits -- {\"detail\":\"perf_dump_path must stay within the server output directory (outputs/)\"}",
+        "latency_samples_s": [
+          16.532,
+          16.509,
+          16.516,
+          16.516,
+          16.503
+        ],
+        "latency_spread_pct": 0.2,
+        "warmup_latencies_s": [
+          2.297,
+          2.183
+        ],
+        "warmup_steady_latencies_s": [
+          16.546,
+          16.516
+        ],
+        "server_startup_s": 41.11,
+        "warmup_s": 41.96
+      }
+    }
+  ],
+  "throughput_results": [
+    {
+      "case_id": "qwen_image_21_t2i_1024",
+      "framework": "sglang",
+      "mode": "throughput",
+      "model": "Qwen/Qwen-Image-2.1",
+      "task": "text-to-image",
+      "width": 1024,
+      "height": 1024,
+      "num_frames": null,
+      "fps": null,
+      "num_inference_steps": 40,
+      "guidance_scale": 1.0,
+      "guidance_scale_2": null,
+      "true_cfg_scale": null,
+      "negative_prompt_set": false,
+      "num_gpus": 1,
+      "latency_s": 26.582,
+      "status": "ok",
+      "error_summary": null,
+      "framework_metadata": {
+        "profile": "default",
+        "profile_request": "auto",
+        "profile_source": "default",
+        "hardware": null,
+        "hardware_candidates": [
+          "a3"
+        ],
+        "sglang_profile": "default",
+        "sglang_profile_request": "auto",
+        "sglang_profile_source": "default",
+        "extra_env_keys": [],
+        "sglang_ref": "current-main"
+      },
+      "metrics": {
+        "duration_s": 53.187,
+        "num_requests": 4,
+        "completed_requests": 4,
+        "failed_requests": 0,
+        "max_concurrency": 2,
+        "throughput_rps": 0.0752,
+        "output_throughput_ops": 0.0752,
+        "latency_mean_s": 23.27,
+        "latency_p50_s": 26.582,
+        "latency_p90_s": 26.598,
+        "latency_p95_s": 26.601,
+        "latency_p99_s": 26.604,
+        "errors": [],
+        "server_startup_s": 41.58,
+        "warmup_s": 29.38
+      }
+    }
+  ]
+}

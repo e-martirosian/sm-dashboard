@@ -1,0 +1,274 @@
+{
+  "id": "minimax_h3_t2va_5s_4gpu",
+  "model_id": "minimax-h3",
+  "model": "MiniMaxAI/MiniMax-H3",
+  "task": "text-to-video",
+  "label": "MiniMax-H3 T2V+A",
+  "configuration": {
+    "throughput": false,
+    "prompt": "At night, while their owner sleeps in a bedroom, three cats march in loudly playing tiny brass instruments, then abruptly file out.",
+    "width": 1344,
+    "height": 768,
+    "num_frames": 124,
+    "seed": 1101,
+    "num_gpus": 4,
+    "fps": 24,
+    "num_inference_steps": 50,
+    "framework_request_extra": {
+      "sglang": {
+        "task": "t2va",
+        "conditions": [],
+        "target": {
+          "short_edge": 768,
+          "aspect_ratio": "16:9",
+          "duration_seconds": 5.0
+        },
+        "flow_shift": 12.0,
+        "audio_flow_shift": 3.0,
+        "num_frames": null,
+        "fps": null,
+        "num_inference_steps": 49,
+        "x264_preset": "ultrafast",
+        "output_compression": 63
+      },
+      "vllm-omni": {
+        "extra_params": {
+          "task": "t2va",
+          "duration": 5.0,
+          "audio_flow_shift": 3.0,
+          "aspect_ratio": "16:9",
+          "preencode_mp4": true
+        },
+        "flow_shift": 12.0,
+        "num_inference_steps": 49
+      },
+      "fastvideo": {
+        "task": "t2va",
+        "guidance_scale": 1.0
+      },
+      "lightx2v": {
+        "task": "t2av"
+      }
+    },
+    "report_framework_statuses": {
+      "diffusers": "unsupported",
+      "comfyui": "not_run"
+    },
+    "report_framework_reasons": {
+      "diffusers": "MiniMax-H3 is integrated as Modular Diffusers blocks only (no DiffusionPipeline), and only via an unmerged PR (huggingface/diffusers#14355 -- pip install git+.../diffusers.git@refs/pull/14355/head). Not a servable baseline path today.",
+      "comfyui": "ComfyUI has no sequence or tensor parallelism (its one multi-GPU path splits CFG branches, and H3 runs without CFG), so a four-GPU cell would be its one-GPU number; that number is in minimax_h3_t2va_5s."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --ulysses-degree 4 --encoder-parallel auto --performance-mode speed --enable-torch-compile false",
+      "command_profiles": {
+        "b300-noexp": {
+          "description": "Plain CUDA allocator segments, so the copy-engine IPC all-to-all can start.",
+          "sglang_ref": "origin/main",
+          "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --tp-size 4 --dit-cpu-offload false --attention-backend laser_attn --component-residency text_encoder=layerwise-offload --enable-torch-compile false",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "sglang's cookbook '4xH200 resident' command: Ulysses 4, encoder folded across the four GPUs, resident (speed), eager.",
+          "sglang_ref": "origin/main",
+          "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --ulysses-degree 4 --encoder-parallel auto --performance-mode speed --enable-torch-compile false"
+        },
+        "cand-a3-tp4": {
+          "description": "Ascend (a3): 4 cards, tensor-parallel 4, laser attention, encoder layerwise-offload, Cache-DiT TaylorSeer.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --tp-size 4 --sp-degree 1 --dit-cpu-offload false --attention-backend laser_attn --component-residency text_encoder=layerwise-offload --enable-torch-compile false",
+          "hardware": [
+            "a3"
+          ]
+        },
+        "mi355x-4gpu": {
+          "description": "AMD Instinct, Ulysses-4 resident with AITER attention (the cookbook's AMD backend policy).",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --ulysses-degree 4 --encoder-parallel auto --performance-mode speed --attention-backend aiter --enable-torch-compile false",
+          "hardware": [
+            "mi355x",
+            "mi350x",
+            "mi300x"
+          ]
+        },
+        "cand-noexp": {
+          "description": "Plain CUDA allocator segments, so the copy-engine IPC all-to-all can start. Never selected on its own: A/B arm.",
+          "sglang_ref": "origin/main",
+          "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --ulysses-degree 4 --encoder-parallel auto --performance-mode speed --enable-torch-compile false"
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling",
+      "extra_env_keys": [
+        "VLLM_WORKER_MULTIPROC_METHOD",
+        "VLLM_OMNI_VIDEO_SYNC_TIMEOUT"
+      ],
+      "command_profiles": {
+        "b300-4gpu-static-a2a": {
+          "description": "B300: blackwell-4gpu-static plus --ulysses-a2a-permute (copy-engine Ulysses exchange, vllm-omni #9922).",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --no-diffusion-compile-dynamic --ulysses-a2a-permute",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "blackwell-4gpu-static": {
+          "description": "Blackwell: The selected command plus --no-diffusion-compile-dynamic (docs: the setting for fixed shapes).",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --no-diffusion-compile-dynamic",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "vLLM-Omni's 'Four GPUs' recipe as written: no offload, Ulysses 4, native tiled VAE patch parallelism 4, regional compile, Omni's default attention for the hardware.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling"
+        },
+        "rocm-4gpu": {
+          "description": "AMD ROCm: the recipe's 'ROCm four GPUs' command verbatim.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --text-encoder-tp-size 4 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --diffusion-attention-backend FLASH_ATTN",
+          "hardware": [
+            "mi355x",
+            "mi350x",
+            "mi300x"
+          ]
+        },
+        "cand-static": {
+          "description": "The selected command plus --no-diffusion-compile-dynamic (docs: the setting for fixed shapes). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --no-diffusion-compile-dynamic"
+        },
+        "cand-a2a-permute": {
+          "description": "blackwell-4gpu-static plus --ulysses-a2a-permute (copy-engine Ulysses exchange). Never selected on its own: A/B arm.",
+          "serve_args": "--trust-remote-code --task-type fl2va --num-gpus 4 --usp 4 --ring 1 --vae-patch-parallel-size 4 --vae-parallel-mode tile --vae-use-tiling --no-diffusion-compile-dynamic --ulysses-a2a-permute"
+        }
+      }
+    },
+    "lightx2v": {
+      "serve_args": "--model-variant fl2av",
+      "extra_env_keys": [
+        "DTYPE",
+        "SENSITIVE_LAYER_DTYPE",
+        "PROFILING_DEBUG_LEVEL",
+        "TOKENIZERS_PARALLELISM",
+        "PYTORCH_CUDA_ALLOC_CONF",
+        "PYTORCH_ALLOC_CONF"
+      ],
+      "command_profiles": {
+        "b300-sp4-sdpa-fusion-vaec": {
+          "description": "B300: blackwell-sp4-sdpa plus the packed Ulysses exchange (seq_p_tensor_fusion, Triton pre/post) and vae_use_compile.",
+          "serve_args": "--model-variant fl2av",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "blackwell-sp4-sdpa": {
+          "serve_args": "--model-variant fl2av",
+          "hardware": [
+            "b200",
+            "b300",
+            "gb200",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "LightX2V's four-GPU MiniMax-H3 preset made resident and compiled: Ulysses SP4, world-TP text encoder, tile-parallel VAE decode, FlashAttention 3 (Hopper).",
+          "serve_args": "--model-variant fl2av"
+        },
+        "blackwell-sp4-fa2": {
+          "description": "Datacenter Blackwell: the default command with FlashAttention 2 in place of the Hopper-only FA3.",
+          "serve_args": "--model-variant fl2av",
+          "hardware": [
+            "b200",
+            "b300",
+            "gb200",
+            "gb300"
+          ]
+        },
+        "cand-sp-fusion-vae-compile": {
+          "description": "blackwell-sp4-sdpa plus the packed Ulysses exchange (seq_p_tensor_fusion, Triton pre/post) and vae_use_compile. Never selected on its own: A/B arm.",
+          "serve_args": "--model-variant fl2av"
+        }
+      }
+    },
+    "trtllm-visual": {
+      "serve_args": "",
+      "extra_env_keys": [
+        "PYTORCH_CUDA_ALLOC_CONF"
+      ],
+      "command_profiles": {
+        "b300-fa4-omp8-async": {
+          "description": "blackwell-fa4-omp8 plus async Ulysses (Q/K/V projections overlap the all-to-all).",
+          "serve_args": "",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "blackwell-fa4-omp8": {
+          "description": "FA4 attention plus OMP_NUM_THREADS=8 per worker.",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "TensorRT-LLM VisualGen, NVIDIA's official minimax-h3-bf16-8gpu.yaml at BF16, 4 GPU(s).",
+          "serve_args": ""
+        },
+        "cand-fa4": {
+          "description": "FA4 attention. Never selected: the 2026-10-22 4xB300 A/B had VANILLA ahead on H3.",
+          "serve_args": ""
+        },
+        "cand-fa4-omp8": {
+          "description": "FA4 attention plus OMP_NUM_THREADS=8 per worker. Never selected on its own: A/B arm.",
+          "serve_args": ""
+        },
+        "cand-async-u4": {
+          "description": "blackwell-fa4-omp8 plus parallel_config.async_ulysses at Ulysses 4. Never selected on its own: A/B arm.",
+          "serve_args": ""
+        },
+        "cand-tp2-u2": {
+          "description": "Tensor parallel 2 x Ulysses 2 on four GPUs in place of Ulysses 4 (tensorrt-llm #20176 added H3 tensor parallelism). Never selected on its own: A/B arm.",
+          "serve_args": ""
+        }
+      }
+    },
+    "fastvideo": {
+      "extra_env_keys": [
+        "FASTVIDEO_MINIMAX_H3_EXACT_KERNELS",
+        "FASTVIDEO_H3_VAE_TILE_PARALLEL",
+        "FASTVIDEO_ULYSSES_A2A",
+        "FASTVIDEO_MINIMAX_H3_FUSIONS",
+        "FASTVIDEO_MINIMAX_H3_FA4_PACKED_VARLEN"
+      ],
+      "command_profiles": {
+        "default": {
+          "description": "Hopper (H200): base H3 T2VA, Ulysses 4, DiT FSDP-sharded, text encoder and VAEs resident, regional DiT compile, FA3.",
+          "serve_args": "--generator.engine.use_fsdp_inference true --generator.engine.parallelism.tp_size 1 --generator.engine.parallelism.sp_size 4 --generator.engine.offload.dit false --generator.engine.offload.dit_layerwise false --generator.engine.offload.text_encoder false --generator.engine.offload.image_encoder false --generator.engine.offload.vae false --generator.engine.offload.lazy_module_load false --generator.engine.compile.enabled false --generator.engine.compile.vae_enabled false --generator.pipeline.workload_type t2v --generator.pipeline.experimental.attention_backend FLASH_ATTN --generator.pipeline.experimental.inference_torch_compile true --generator.pipeline.experimental.h3_sequential_load false --generator.pipeline.experimental.vae_parallel_decode true --generator.pipeline.experimental.vae_parallel_decode_strategy gather"
+        },
+        "blackwell-4gpu": {
+          "description": "Datacenter Blackwell: base H3 T2VA, Ulysses 4, DiT replicated, everything resident, regional DiT compile, FA4.",
+          "serve_args": "--generator.engine.use_fsdp_inference false --generator.engine.parallelism.tp_size 1 --generator.engine.parallelism.sp_size 4 --generator.engine.offload.dit false --generator.engine.offload.dit_layerwise false --generator.engine.offload.text_encoder false --generator.engine.offload.image_encoder false --generator.engine.offload.vae false --generator.engine.offload.lazy_module_load false --generator.engine.compile.enabled false --generator.engine.compile.vae_enabled false --generator.pipeline.workload_type t2v --generator.pipeline.experimental.attention_backend FLASH_ATTN --generator.pipeline.experimental.inference_torch_compile true --generator.pipeline.experimental.h3_sequential_load false --generator.pipeline.experimental.vae_parallel_decode true --generator.pipeline.experimental.vae_parallel_decode_strategy gather",
+          "hardware": [
+            "b200",
+            "b300",
+            "gb200",
+            "gb300"
+          ]
+        },
+        "cand-eager": {
+          "description": "The selected command with regional DiT compile off (eager, exact kernels on). Never selected on its own: A/B arm.",
+          "serve_args": "--generator.engine.use_fsdp_inference false --generator.engine.parallelism.tp_size 1 --generator.engine.parallelism.sp_size 4 --generator.engine.offload.dit false --generator.engine.offload.dit_layerwise false --generator.engine.offload.text_encoder false --generator.engine.offload.image_encoder false --generator.engine.offload.vae false --generator.engine.offload.lazy_module_load false --generator.engine.compile.enabled false --generator.engine.compile.vae_enabled false --generator.pipeline.workload_type t2v --generator.pipeline.experimental.attention_backend FLASH_ATTN --generator.pipeline.experimental.inference_torch_compile false --generator.pipeline.experimental.h3_sequential_load false --generator.pipeline.experimental.vae_parallel_decode true --generator.pipeline.experimental.vae_parallel_decode_strategy gather"
+        }
+      }
+    }
+  },
+  "runs": []
+}

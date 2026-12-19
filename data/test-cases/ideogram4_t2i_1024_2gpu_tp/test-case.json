@@ -1,0 +1,100 @@
+{
+  "id": "ideogram4_t2i_1024_2gpu_tp",
+  "model_id": "ideogram-4-fp8",
+  "model": "ideogram-ai/ideogram-4-fp8",
+  "task": "text-to-image",
+  "label": "Ideogram-4 (FP8) T2I",
+  "configuration": {
+    "prompt": "A futuristic cyberpunk city at night, neon lights reflecting on wet streets",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 2,
+    "num_inference_steps": 20,
+    "report_framework_statuses": {
+      "vllm-omni": "unsupported",
+      "lightx2v": "unsupported",
+      "trtllm-visual": "unsupported",
+      "fastvideo": "unsupported"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "Latest vLLM-Omni has no Ideogram-4 serving path (image-gen coverage is FLUX/Qwen-Image/Wan).",
+      "lightx2v": "Latest LightX2V has no Ideogram-4 serving path.",
+      "trtllm-visual": "Latest TensorRT-LLM VisualGen has no Ideogram-4 serving path (coverage is FLUX/Wan/LTX-2/Qwen-Image/Cosmos3).",
+      "fastvideo": "No Ideogram pipeline in FastVideo main (2b164405c3d1, 2026-10-07)."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --dit-layerwise-offload false --tp-size 2",
+      "extra_env_keys": [],
+      "command_profiles": {
+        "b300-speed": {
+          "description": "performance_mode speed: text encoder resident, eager.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --dit-layerwise-offload false --tp-size 2 --performance-mode speed --enable-torch-compile false",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "Best known SGLang command for Ideogram-4 T2I at 2-GPU TP.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --dit-layerwise-offload false --tp-size 2"
+        },
+        "h100-h200-2gpu-tp-speed": {
+          "description": "Hopper 2-GPU TP fastest Ideogram-4 profile probe.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --dit-layerwise-offload false --tp-size 2 --performance-mode speed --enable-torch-compile false",
+          "hardware": [
+            "h100",
+            "h200"
+          ]
+        },
+        "cand-speed": {
+          "description": "performance_mode speed: text encoder resident, eager. Never selected on its own: A/B arm.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --dit-layerwise-offload false --tp-size 2 --performance-mode speed --enable-torch-compile false"
+        }
+      }
+    },
+    "comfyui": {
+      "serve_args": "",
+      "command_profiles": {
+        "blackwell-gpuonly-compile": {
+          "description": "Blackwell: TorchCompileModel with --gpu-only (the switch that avoids the dynamic-VRAM cuda_stream failure).",
+          "serve_args": "--gpu-only",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "ComfyUI master, core nodes only, the model's official workflow with full-precision weights.",
+          "serve_args": ""
+        },
+        "blackwell-gpuonly": {
+          "description": "Blackwell: the default graph with every model resident on the GPU (--gpu-only).",
+          "serve_args": "--gpu-only",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "cand-gpuonly": {
+          "description": "Eager with --gpu-only: every model stored and run on the card (placement only). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--gpu-only"
+        },
+        "cand-compile-gpuonly": {
+          "description": "TorchCompileModel with --gpu-only (the switch that avoids the dynamic-VRAM cuda_stream failure). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--gpu-only"
+        }
+      }
+    }
+  },
+  "runs": []
+}

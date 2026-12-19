@@ -1,0 +1,48 @@
+{
+  "id": "fasth3_omni_t2v",
+  "model_id": "fastvideo-fasth3-omni-8-step-v1",
+  "model": "FastVideo/FastVideo-FastH3-Omni-8-Step-V1",
+  "task": "text-to-video",
+  "label": "FastVideo-FastH3-Omni-8-Step-V1",
+  "configuration": {
+    "prompt": "A slow camera pan across a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1280,
+    "height": 720,
+    "seed": 42,
+    "num_gpus": 4,
+    "num_inference_steps": 8,
+    "guidance_scale": 1.0,
+    "num_frames": 121,
+    "fps": 24,
+    "benchmark": {
+      "warmup": {
+        "num_inference_steps": 8
+      }
+    },
+    "framework_request_extra": {
+      "sglang": {
+        "task": "t2va"
+      }
+    },
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --tp-size 4 --sp-degree 1 --dit-cpu-offload false --component-residency text_encoder=layerwise-offload --component-attention-backends transformer=video_sparse_attn_h3 --enable-torch-compile false"
+    }
+  },
+  "runs": []
+}

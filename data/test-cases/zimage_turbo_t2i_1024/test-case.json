@@ -1,0 +1,187 @@
+{
+  "id": "zimage_turbo_t2i_1024",
+  "model_id": "z-image-turbo",
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "task": "text-to-image",
+  "label": "Z-Image-Turbo T2I",
+  "configuration": {
+    "prompt": "A futuristic cyberpunk city at night, neon lights reflecting on wet streets",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 2,
+    "num_inference_steps": 9,
+    "guidance_scale": 0.0,
+    "framework_request_extra": {
+      "lightx2v": {
+        "task": "t2i"
+      }
+    },
+    "report_framework_statuses": {
+      "trtllm-visual": "not_run",
+      "fastvideo": "no_profile"
+    },
+    "report_framework_reasons": {
+      "trtllm-visual": "Not yet classified. Confirm framework support and add a validated command profile, or mark unsupported.",
+      "fastvideo": "FastVideo main (2b164405c3d1, 2026-10-07) registers Z-Image-Turbo, but this harness integrates FastVideo for MiniMax-H3 only (2026-10-08); no command validated."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2",
+      "extra_env_keys": [],
+      "command_profiles": {
+        "b300-speed": {
+          "description": "performance_mode speed: text encoder resident, eager.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "Best known SGLang command for the benchmark repo default profile.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2"
+        },
+        "h100-h200-2gpu-tp-resident-eager": {
+          "description": "Hopper 2-GPU TP, resident components, eager DiT — measured fastest.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false",
+          "hardware": [
+            "h100",
+            "h200"
+          ]
+        },
+        "cand-speed": {
+          "description": "performance_mode speed: text encoder resident, eager. Never selected on its own: A/B arm.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false"
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "",
+      "extra_env_keys": [
+        "DIFFUSION_ATTENTION_BACKEND"
+      ],
+      "command_profiles": {
+        "blackwell-tp2-static": {
+          "description": "Blackwell: TP2 written out, static compile, FlashInfer attention (the measured Blackwell backend for static image shapes).",
+          "serve_args": "--tensor-parallel-size 2 --no-diffusion-compile-dynamic",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "h200-2gpu-tp-static": {
+          "description": "H200: TP2 written out, static compile.",
+          "serve_args": "--tensor-parallel-size 2 --no-diffusion-compile-dynamic",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "default": {
+          "description": "Best known vLLM-Omni command for aligned non-cache benchmark runs.",
+          "serve_args": ""
+        },
+        "blackwell-flashinfer": {
+          "description": "Blackwell vLLM-Omni profile using FlashInfer attention (validated on B200; the FLASH_ATTN backend hits Hopper-only precompiled kernels and fails with 'no kernel image' on sm_100).",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "cand-usp2": {
+          "description": "Ulysses 2 instead of TP2 (30 heads split evenly). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--num-gpus 2 --usp 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-usp2-permute": {
+          "description": "Ulysses 2 with the symmetric-memory all-to-all. Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--num-gpus 2 --usp 2 --ulysses-a2a-permute --no-diffusion-compile-dynamic"
+        },
+        "cand-graph": {
+          "description": "blackwell-tp2-static plus the denoise-step CUDA graph (diffusion_use_graph). Never selected on its own: A/B arm.",
+          "serve_args": "--tensor-parallel-size 2 --no-diffusion-compile-dynamic --stage-overrides {\"0\":{\"diffusion_use_graph\":true}}"
+        }
+      }
+    },
+    "lightx2v": {
+      "serve_args": "",
+      "extra_env_keys": [],
+      "command_profiles": {
+        "blackwell-fa2-fusion": {
+          "description": "Blackwell: Exact Ulysses communication fusions upstream offers.",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "Best known LightX2V command/config for aligned non-cache benchmark runs.",
+          "serve_args": ""
+        },
+        "blackwell-fa2": {
+          "description": "Blackwell LightX2V profile using FlashAttention 2 (validated on B200 via the flux2 blackwell-fa2-flashinfer profile). Same precision class (full-precision, exact attention) as SGLang's FA4 and vLLM-Om...",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "h200-fa3-flashinfer": {
+          "description": "H200 fastest available LightX2V command/config for aligned non-cache benchmark runs.",
+          "serve_args": "",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "cand-fusion": {
+          "description": "Exact Ulysses communication fusions upstream offers. Never selected on its own: A/B arm, picked with --hardware-profile <name>."
+        },
+        "cand-sdpa": {
+          "description": "torch SDPA attention; Ulysses 2 and fusions kept. Never selected on its own: A/B arm."
+        },
+        "cand-noprof": {
+          "description": "blackwell-fa2-fusion plus PROFILING_DEBUG_LEVEL=0 (no per-step device synchronize and log line). Never selected on its own: A/B arm."
+        }
+      }
+    },
+    "comfyui": {
+      "serve_args": "",
+      "command_profiles": {
+        "h200-gpuonly": {
+          "description": "H200: --gpu-only, so TorchCompileModel runs (dynamic VRAM's malloc graph breaks it).",
+          "serve_args": "--gpu-only",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "default": {
+          "description": "ComfyUI master, core nodes only, the model's official workflow with full-precision weights.",
+          "serve_args": ""
+        },
+        "blackwell-gpuonly": {
+          "description": "Blackwell: the default graph with every model resident on the GPU (--gpu-only).",
+          "serve_args": "--gpu-only",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        }
+      }
+    }
+  },
+  "runs": []
+}

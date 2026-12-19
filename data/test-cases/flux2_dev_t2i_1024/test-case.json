@@ -1,0 +1,46 @@
+{
+  "id": "flux2_dev_t2i_1024",
+  "model_id": "flux-2-dev",
+  "model": "black-forest-labs/FLUX.2-dev",
+  "task": "text-to-image",
+  "label": "FLUX.2-dev",
+  "configuration": {
+    "prompt": "A cinematic shot of a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 50,
+    "guidance_scale": 1.0,
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion",
+      "command_profiles": {
+        "cand-a3-tp2": {
+          "description": "First Ascend (a3) draft: 2 cards, tensor-parallel 2 (weights ~64 GB bf16 exceed one 64 GB card).",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2 --enable-torch-compile false",
+          "hardware": [
+            "a3"
+          ]
+        }
+      }
+    }
+  },
+  "runs": []
+}

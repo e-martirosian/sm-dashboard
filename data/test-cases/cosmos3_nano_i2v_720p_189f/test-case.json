@@ -1,0 +1,292 @@
+{
+  "id": "cosmos3_nano_i2v_720p_189f",
+  "model_id": "cosmos3-nano",
+  "model": "nvidia/Cosmos3-Nano",
+  "task": "image-to-video",
+  "label": "Cosmos3-Nano I2V 720p",
+  "configuration": {
+    "prompt": "A dashcam car drives along a coastal mountain road and brakes as rocks fall ahead.",
+    "negative_prompt": "blurry, distorted, low quality",
+    "reference_image": true,
+    "reference_image_url": "https://huggingface.co/nvidia/Cosmos3-Nano/resolve/main/assets/example_i2v_input.jpg",
+    "width": 1280,
+    "height": 720,
+    "num_frames": 189,
+    "fps": 24,
+    "seed": 1111,
+    "num_gpus": 4,
+    "num_inference_steps": 35,
+    "guidance_scale": 6.0,
+    "request_extra": {
+      "flow_shift": 10.0,
+      "extra_params": {
+        "max_sequence_length": 4096,
+        "use_resolution_template": false,
+        "use_duration_template": false,
+        "guardrails": false
+      }
+    },
+    "framework_request_extra": {
+      "lightx2v": {
+        "task": "i2v"
+      },
+      "trtllm-visual": {
+        "max_sequence_length": 4096,
+        "extra_params": {
+          "use_guardrails": false
+        },
+        "image_reference": {
+          "content": "__TEST_IMAGE_URL__",
+          "format": "base64"
+        }
+      },
+      "sglang": {
+        "x264_preset": "ultrafast",
+        "output_compression": 63
+      }
+    },
+    "report_framework_statuses": {
+      "lightx2v": "no_profile",
+      "comfyui": "unsupported",
+      "fastvideo": "unsupported"
+    },
+    "report_framework_reasons": {
+      "lightx2v": "LightX2V 19c19614 serves Cosmos3 (cosmos3 runner, configs/cosmos3/cosmos3_nano_omni.json), but only a Blackwell profile exists (2026-10-23); Hopper and AMD need their own attention choice and a measurement.",
+      "comfyui": "ComfyUI core has no Cosmos3: comfy/ldm/cosmos covers Cosmos Predict1 and Predict2 only (CosmosT2V/I2V, CosmosT2IPredict2/I2VPredict2 in comfy/supported_models.py) at master 88ab4a06, 2026-09-25.",
+      "fastvideo": "FastVideo main (2b164405c3d1, 2026-10-07) has Cosmos Predict2/2.5 and GEN3C pipelines but no Cosmos3."
+    },
+    "framework_status_by_hardware": {
+      "lightx2v": {
+        "b200": {
+          "status": "supported"
+        },
+        "gb200": {
+          "status": "supported"
+        },
+        "b300": {
+          "status": "supported"
+        },
+        "gb300": {
+          "status": "supported"
+        }
+      }
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --ulysses-degree 2",
+      "extra_env_keys": [
+        "SGLANG_DISABLE_COSMOS3_GUARDRAILS"
+      ],
+      "command_profiles": {
+        "b300-noexp": {
+          "description": "Plain CUDA allocator segments, so the copy-engine IPC all-to-all can start.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --ulysses-degree 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "Cosmos3 Nano I2V profile for SGLang-Diffusion main 3d540563.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --ulysses-degree 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false"
+        },
+        "h200-4gpu-cfg-ulysses": {
+          "description": "H200 4-GPU Cosmos3 Nano I2V profile.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --ulysses-degree 2",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-4gpu-cfg-ulysses-speed": {
+          "description": "H200 4-GPU Cosmos3 Nano video speed-mode probe profile.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --ulysses-degree 2 --performance-mode speed",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-2gpu-cfg": {
+          "description": "H200 2-GPU Cosmos3 Nano video profile using CFG parallelism only.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --sp-degree 1",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-2gpu-cfg-speed": {
+          "description": "H200 2-GPU Cosmos3 Nano video speed-mode profile using CFG parallelism only.",
+          "sglang_ref": "sgl-project/sglang@main",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --sp-degree 1 --performance-mode speed",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "cand-noexp": {
+          "description": "Plain CUDA allocator segments, so the copy-engine IPC all-to-all can start. Never selected on its own: A/B arm.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --ulysses-degree 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false"
+        },
+        "cand-kvg": {
+          "description": "K/V-gather sequence parallel 2 in place of Ulysses 2. Never selected on its own: A/B arm.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --kv-gather-degree 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false"
+        },
+        "cand-kvg-noexp": {
+          "description": "K/V-gather sequence parallel 2, plain allocator segments. Never selected on its own: A/B arm.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --cfg-parallel-size 2 --kv-gather-degree 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false"
+        },
+        "cand-autoattn": {
+          "description": "No attention-backend pin: sglang's own selection. Never selected on its own: A/B arm.",
+          "sglang_ref": "sgl-project/sglang@3d540563916394115f9612f30601ae3fa97ada7c",
+          "serve_args": "--model-type diffusion --warmup-mode server --cfg-parallel-size 2 --ulysses-degree 2 --dit-layerwise-offload false --performance-mode speed --enable-torch-compile false"
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+      "extra_env_keys": [],
+      "command_profiles": {
+        "b300-cudnn-vaepp-a2a": {
+          "description": "B300: blackwell-cudnn-vaepp plus --ulysses-a2a-permute (copy-engine Ulysses exchange, vllm-omni #9922).",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend CUDNN_ATTN --cache-backend none --vae-patch-parallel-size 4 --vae-parallel-mode spatial_shard_width --video-output-transport {\"enable_device_postprocess\":true} --no-diffusion-compile-dynamic --ulysses-a2a-permute",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "blackwell-cudnn-vaepp": {
+          "description": "Blackwell: cuDNN attention with the 4-GPU VAE split and device postprocess NVIDIA benchmarked in #5712 (on 4xGB300).",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend CUDNN_ATTN --cache-backend none --vae-patch-parallel-size 4 --vae-parallel-mode spatial_shard_width --video-output-transport {\"enable_device_postprocess\":true} --no-diffusion-compile-dynamic",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "h200-4gpu-cfg-ulysses-vaepp": {
+          "description": "H200: CFG 2 x Ulysses 2 with the 4-GPU VAE split and GPU-side postprocess NVIDIA benchmarked in #5712.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none --vae-patch-parallel-size 4 --vae-parallel-mode spatial_shard_width --video-output-transport {\"enable_device_postprocess\":true} --no-diffusion-compile-dynamic",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "blackwell-cudnn": {
+          "description": "Blackwell vLLM-Omni profile for cosmos3_nano_i2v_720p_189f using cuDNN attention.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend CUDNN_ATTN --cache-backend none",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "Cosmos3 Nano I2V profile for vLLM-Omni main 40b2959.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none"
+        },
+        "h200-4gpu-cfg-ulysses": {
+          "description": "H200 4-GPU Cosmos3 Nano I2V profile.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-1gpu-fa": {
+          "description": "H200 single-GPU Cosmos3 Nano video probe profile.",
+          "serve_args": "--model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-2gpu-auto": {
+          "description": "H200 2-GPU Cosmos3 Nano video probe profile using vLLM-Omni device placement only.",
+          "serve_args": "--num-gpus 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-2gpu-cfg": {
+          "description": "H200 2-GPU Cosmos3 Nano video probe profile using CFG parallelism.",
+          "serve_args": "--stage-configs-path configs/vllm_omni_cosmos3_h200_2gpu_cfg_guardrails_off.yaml --stage-init-timeout 900 --init-timeout 1800",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-2gpu-ulysses": {
+          "description": "H200 2-GPU Cosmos3 Nano video probe profile using Ulysses sequence parallelism.",
+          "serve_args": "--num-gpus 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-4gpu-auto": {
+          "description": "H200 4-GPU Cosmos3 Nano video probe profile using vLLM-Omni device placement only.",
+          "serve_args": "--num-gpus 4 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-4gpu-cfg": {
+          "description": "H200 4-GPU Cosmos3 Nano video probe profile using CFG parallelism.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "h200-4gpu-ulysses": {
+          "description": "H200 4-GPU Cosmos3 Nano video probe profile using Ulysses sequence parallelism.",
+          "serve_args": "--num-gpus 4 --ulysses-degree 4 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend FLASH_ATTN --cache-backend none",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "cand-permute": {
+          "description": "Symmetric-memory Ulysses all-to-all (#6340: 81.18 -> 76.57 s on Cosmos3-Nano, 4 GPUs). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend CUDNN_ATTN --cache-backend none --vae-patch-parallel-size 4 --vae-parallel-mode spatial_shard_width --video-output-transport {\"enable_device_postprocess\":true} --no-diffusion-compile-dynamic --ulysses-a2a-permute"
+        },
+        "cand-a2a-permute": {
+          "description": "blackwell-cudnn-vaepp plus --ulysses-a2a-permute (copy-engine Ulysses exchange). Never selected on its own: A/B arm.",
+          "serve_args": "--num-gpus 4 --cfg-parallel-size 2 --ulysses-degree 2 --model-class-name Cosmos3OmniDiffusersPipeline --stage-init-timeout 900 --init-timeout 1800 --no-guardrails --diffusion-attention-backend CUDNN_ATTN --cache-backend none --vae-patch-parallel-size 4 --vae-parallel-mode spatial_shard_width --video-output-transport {\"enable_device_postprocess\":true} --no-diffusion-compile-dynamic --ulysses-a2a-permute"
+        }
+      }
+    },
+    "lightx2v": {
+      "serve_args": "",
+      "extra_env_keys": [],
+      "command_profiles": {
+        "blackwell-cfg2-sp2-sdpa": {
+          "description": "Blackwell LightX2V Cosmos3 i2v: the upstream Nano omni config, torch SDPA, CFG 2 x Ulysses 2, resident.",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        }
+      }
+    },
+    "trtllm-visual": {
+      "serve_args": "",
+      "extra_env_keys": [
+        "TRTLLM_DISABLE_COSMOS3_GUARDRAILS",
+        "PYTORCH_CUDA_ALLOC_CONF"
+      ],
+      "command_profiles": {
+        "default": {
+          "description": "TensorRT-LLM VisualGen, NVIDIA's official cosmos3-super-4gpu.yaml at BF16, 4 GPU(s).",
+          "serve_args": ""
+        },
+        "cand-fa4": {
+          "description": "FA4 attention, as in NVIDIA's Blackwell Cosmos3 config. Never selected on its own: A/B arm, picked with DIFFUSION_BENCH_FRAMEWORK_PROFILE.",
+          "serve_args": ""
+        }
+      }
+    }
+  },
+  "runs": []
+}

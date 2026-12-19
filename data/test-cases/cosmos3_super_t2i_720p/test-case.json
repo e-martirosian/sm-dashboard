@@ -1,0 +1,47 @@
+{
+  "id": "cosmos3_super_t2i_720p",
+  "model_id": "cosmos3-super-text2image",
+  "model": "nvidia/Cosmos3-Super-Text2Image",
+  "task": "text-to-image",
+  "label": "Cosmos3-Super-Text2Image T2I 720p",
+  "configuration": {
+    "prompt": "A warehouse robot folds a blue cloth on a clean workbench.",
+    "width": 1280,
+    "height": 720,
+    "seed": 0,
+    "num_gpus": 4,
+    "num_inference_steps": 35,
+    "guidance_scale": 6.0,
+    "request_extra": {
+      "flow_shift": 10.0,
+      "extra_params": {
+        "max_sequence_length": 4096,
+        "use_resolution_template": false,
+        "guardrails": false
+      }
+    },
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --attention-backend fa --tp-size 4",
+      "extra_env_keys": [
+        "SGLANG_DISABLE_COSMOS3_GUARDRAILS"
+      ]
+    }
+  },
+  "runs": []
+}

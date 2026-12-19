@@ -1,0 +1,48 @@
+{
+  "id": "lingbot_video_moe_t2v",
+  "model_id": "lingbot-video-moe-30b-a3b",
+  "model": "robbyant/lingbot-video-moe-30b-a3b",
+  "task": "text-to-video",
+  "label": "lingbot-video-moe-30b-a3b",
+  "configuration": {
+    "prompt": "A slow camera pan across a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 960,
+    "height": 544,
+    "seed": 42,
+    "num_gpus": 4,
+    "num_inference_steps": 30,
+    "guidance_scale": 1.0,
+    "num_frames": 49,
+    "fps": 24,
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "",
+      "command_profiles": {
+        "cand-a3-tp4": {
+          "description": "First Ascend (a3) run: 4 cards, tensor-parallel 4 (30B MoE bf16 ~60 GB weights exceed one 64 GB card; TP-4 shards to ~15 GB/card).",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 4 --enable-torch-compile false",
+          "hardware": [
+            "a3"
+          ]
+        }
+      }
+    }
+  },
+  "runs": []
+}

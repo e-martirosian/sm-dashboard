@@ -1,0 +1,118 @@
+{
+  "id": "flux3_klein_base_t2i_1024",
+  "model_id": "flux-3-image-klein-base",
+  "model": "black-forest-labs/flux-3-image-klein-base",
+  "task": "text-to-image",
+  "label": "FLUX.3 Image Klein Base T2I",
+  "configuration": {
+    "prompt": "Photorealistic digital illustration of a futuristic cyberpunk city at night, viewed from street level along a broad avenue after heavy rain. The wet black asphalt fills the foreground, reflecting long bands of cyan, magenta, violet, and acid-red neon light in broken ripples around shallow puddles. A narrow stream of runoff crosses the bottom edge beside a grated drain clogged with scraps of paper and metallic debris. In the center, a low autonomous taxi with a dark glass canopy drives toward the viewer, its angular body edged by red warning lights and illuminated by blue underbody strips. Water sprays behind its wheels, while two smaller vehicles recede into the distance as elongated silhouettes with glowing tail lamps. On both sides, dense towers rise beyond stacked balconies, exposed pipes, ventilation ducts, suspended cables, and crowded storefronts. Vertical neon signs project over the sidewalks: a cyan sign on the left reads \"NIGHT MARKET\", a magenta sign above it reads \"SYNTHETIC DISTRICT\", and a red sign on the right reads \"OPEN 24 HOURS\". Smaller panels display abstract symbols and illegible fine print. Elevated pedestrian bridges cross between buildings overhead, carrying clusters of dark human silhouettes beneath transparent umbrellas. Near the left curb, a compact food stall glows turquoise under a striped awning, with steam rising from a metal vent and catching pink light. On the right, a lone figure in a long black hooded coat stands beneath a transparent umbrella, facing the traffic; the coat’s reflective seams trace electric-blue highlights across the shoulders. Tall holographic advertisements float above the intersection, including a rotating wireframe face surrounded by pulsing geometric graphics. In the background, skyscrapers merge into a dark canyon of illuminated windows, rooftop antennas, and luminous skybridges. Low clouds obscure the upper towers, while mist and rain scatter the neon into colored halos around the highest signs.",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 2,
+    "num_inference_steps": 50,
+    "guidance_scale": 3.5,
+    "report_framework_statuses": {
+      "lightx2v": "unsupported",
+      "trtllm-visual": "unsupported",
+      "fastvideo": "unsupported"
+    },
+    "report_framework_reasons": {
+      "lightx2v": "LightX2V main has no FLUX.3 serving path (2026-10-15): no flux3 / flux-3-image code or PR in ModelTC/LightX2V; its FLUX coverage ends at FLUX.2.",
+      "trtllm-visual": "No FLUX.3 pipeline on TensorRT-LLM main (2026-10-16); NVIDIA/TensorRT-LLM#20430 adds it and is still a draft.",
+      "fastvideo": "FastVideo main has no FLUX.3 pipeline (2026-10-15): no flux3 code in hao-ai-lab/FastVideo."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --enable-cfg-parallel --performance-mode speed",
+      "extra_env_keys": [],
+      "command_profiles": {
+        "default": {
+          "description": "CFG parallelism on two GPUs: each GPU runs one CFG branch of the Base model.",
+          "sglang_ref": "current-main (FLUX.3 Image since sglang#44418, merged 2026-10-15)",
+          "serve_args": "--model-type diffusion --warmup-mode server --enable-cfg-parallel --performance-mode speed"
+        },
+        "h200-2gpu-cfg-parallel": {
+          "description": "H200: CFG parallelism on two GPUs, the fastest measured layout.",
+          "sglang_ref": "main c15edf314d (FLUX.3 Image since sglang#44418)",
+          "serve_args": "--model-type diffusion --warmup-mode server --enable-cfg-parallel --performance-mode speed",
+          "hardware": [
+            "h200"
+          ]
+        },
+        "tp2-candidate": {
+          "description": "TP2 alternative for the tuning A/B. Never selected: no hardware tag.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2 --enable-cfg-parallel false --performance-mode speed"
+        },
+        "ulysses2-candidate": {
+          "description": "Ulysses-2 alternative for the tuning A/B. Never selected: no hardware tag.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 1 --ulysses-degree 2 --performance-mode speed"
+        },
+        "cand-bcg": {
+          "description": "default plus the breakable CUDA graph (one captured DiT step replayed). Never selected on its own: A/B arm.",
+          "sglang_ref": "main 9fbab1f6ed",
+          "serve_args": "--model-type diffusion --warmup-mode server --enable-cfg-parallel --performance-mode speed --enable-breakable-cuda-graph true"
+        },
+        "cand-encdp": {
+          "description": "default plus the two CFG prompts encoded one per rank (--encoder-parallel dp). Never selected on its own: A/B arm.",
+          "sglang_ref": "main 9fbab1f6ed",
+          "serve_args": "--model-type diffusion --warmup-mode server --enable-cfg-parallel --performance-mode speed --encoder-parallel dp"
+        },
+        "cand-bcg-encdp": {
+          "description": "default plus the breakable CUDA graph and --encoder-parallel dp. Never selected on its own: A/B arm.",
+          "sglang_ref": "main 9fbab1f6ed",
+          "serve_args": "--model-type diffusion --warmup-mode server --enable-cfg-parallel --performance-mode speed --enable-breakable-cuda-graph true --encoder-parallel dp"
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --num-gpus 2 --cfg-parallel-size 2",
+      "command_profiles": {
+        "b300-cfg2-static-flashinfer": {
+          "description": "B300: CFG parallel 2, static compile, FlashInfer attention: the fastest of six vLLM-Omni commands measured on B300.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --num-gpus 2 --cfg-parallel-size 2 --no-diffusion-compile-dynamic",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "CFG parallel 2 (one CFG branch per GPU), vLLM-Omni's defaults otherwise: the layout its pre-merge measurement used.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --num-gpus 2 --cfg-parallel-size 2"
+        },
+        "cand-cfg2-static": {
+          "description": "default plus --no-diffusion-compile-dynamic. Never selected on its own: A/B arm.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --num-gpus 2 --cfg-parallel-size 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-cfg2-static-cudnn": {
+          "description": "cand-cfg2-static with cuDNN attention. Never selected on its own: A/B arm.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --num-gpus 2 --cfg-parallel-size 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-cfg2-static-flashinfer": {
+          "description": "cand-cfg2-static with FlashInfer attention. Never selected on its own: A/B arm.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --num-gpus 2 --cfg-parallel-size 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-tp2-static": {
+          "description": "Tensor parallel 2 with both CFG branches in one batched call (Flux3's batch CFG, on whenever cfg_parallel_size is 1). Never selected on its own: A/B arm.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --tensor-parallel-size 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-usp2-static": {
+          "description": "Ulysses 2 with both CFG branches in one batched call. Never selected on its own: A/B arm.",
+          "serve_args": "--served-model-name black-forest-labs/flux-3-image-klein-base --usp 2 --no-diffusion-compile-dynamic"
+        }
+      }
+    },
+    "comfyui": {
+      "serve_args": "--gpu-only",
+      "command_profiles": {
+        "default": {
+          "description": "ComfyUI master, core nodes only, the official FLUX.3 Klein Base text-to-image template with full-precision weights; CFG branches split over the case's two GPUs.",
+          "serve_args": "--gpu-only"
+        }
+      }
+    }
+  },
+  "runs": []
+}

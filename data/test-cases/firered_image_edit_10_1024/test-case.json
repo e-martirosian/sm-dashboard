@@ -1,0 +1,36 @@
+{
+  "id": "firered_image_edit_10_1024",
+  "model_id": "firered-image-edit-1-0",
+  "model": "FireRedTeam/FireRed-Image-Edit-1.0",
+  "task": "image-edit",
+  "label": "FireRed-Image-Edit-1.0",
+  "configuration": {
+    "prompt": "A cinematic shot of a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 30,
+    "guidance_scale": 1.0,
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": ""
+    }
+  },
+  "runs": []
+}

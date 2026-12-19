@@ -1,0 +1,71 @@
+{
+  "id": "minimax_h3_t2va_480p_1gpu",
+  "model_id": "minimax-h3",
+  "model": "MiniMaxAI/MiniMax-H3",
+  "task": "text-to-video",
+  "label": "MiniMax-H3 T2V+A 480p (32 GB consumer GPU)",
+  "configuration": {
+    "throughput": false,
+    "prompt": "At night, while their owner sleeps in a bedroom, three cats march in loudly playing tiny brass instruments, then abruptly file out.",
+    "width": 864,
+    "height": 480,
+    "num_frames": 124,
+    "seed": 1101,
+    "num_gpus": 1,
+    "fps": 24,
+    "num_inference_steps": 20,
+    "framework_request_extra": {
+      "sglang": {
+        "task": "t2va",
+        "conditions": [],
+        "target": {
+          "short_edge": 480,
+          "aspect_ratio": "16:9",
+          "duration_seconds": 5.0
+        },
+        "flow_shift": 12.0,
+        "audio_flow_shift": 3.0,
+        "num_frames": null,
+        "fps": null,
+        "x264_preset": "medium",
+        "output_compression": 63
+      }
+    },
+    "report_framework_statuses": {
+      "vllm-omni": "no_profile",
+      "lightx2v": "no_profile",
+      "fastvideo": "no_profile",
+      "trtllm-visual": "unsupported",
+      "diffusers": "unsupported"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "MiniMax-H3 holds about 108 GB of weights (61.73 GB DiT + 46.18 GB text encoder, per the sglang cookbook) and this case's host has 60 GB of RAM. vLLM-Omni's MiniMax-H3 recipe documents no single-32 GB-GPU command, and its offload keeps the streamed weights in host RAM, which cannot hold them here. Not attempted in the 2026-10-10 round.",
+      "lightx2v": "MiniMax-H3 holds about 108 GB of weights (61.73 GB DiT + 46.18 GB text encoder, per the sglang cookbook) and this case's host has 60 GB of RAM. LightX2V documents no single-32 GB-GPU command, and its offload keeps the streamed weights in host RAM, which cannot hold them here. Not attempted in the 2026-10-10 round.",
+      "fastvideo": "MiniMax-H3 holds about 108 GB of weights (61.73 GB DiT + 46.18 GB text encoder, per the sglang cookbook) and this case's host has 60 GB of RAM. FastVideo documents no single-32 GB-GPU command, and its offload keeps the streamed weights in host RAM, which cannot hold them here. Not attempted in the 2026-10-10 round.",
+      "trtllm-visual": "trtllm-visual's tracked scope in this harness is image cases; H3 is a video+audio model.",
+      "diffusers": "MiniMax-H3 is integrated as Modular Diffusers blocks only (no DiffusionPipeline), and only via an unmerged PR (huggingface/diffusers#14355 -- pip install git+.../diffusers.git@refs/pull/14355/head). Not a servable baseline path today."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --enable-torch-compile false",
+      "command_profiles": {
+        "default": {
+          "description": "One 32 GB GPU on a 60 GB host: DiT, text encoder and video VAE layerwise-offloaded, 14 DiT blocks and 36 video-VAE blocks resident.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --model-variant fl2va --performance-mode memory --layerwise-offload-components dit,text_encoder,vae --dit-layerwise-resident-layers 14 --layerwise-resident-layers video_vae=36 --warmup-resolutions 864x480 --warmup-num-frames 124 --enable-torch-compile false"
+        }
+      }
+    },
+    "comfyui": {
+      "serve_args": "--fast-disk --cache-none",
+      "command_profiles": {
+        "default": {
+          "description": "ComfyUI master, the official H3 T2VA workflow at full precision, disk-backed weight loading for a 60 GB host.",
+          "serve_args": "--fast-disk --cache-none"
+        }
+      }
+    }
+  },
+  "runs": []
+}

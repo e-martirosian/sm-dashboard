@@ -1,0 +1,36 @@
+{
+  "id": "wan22_animate_14b_distilled",
+  "model_id": "wan2-2-animate-2-14b-distilled-diffusers",
+  "model": "Wan-AI/Wan2.2-Animate-2-14B-Distilled-Diffusers",
+  "task": "image-to-video",
+  "label": "Wan2.2-Animate-2-14B (Distilled)",
+  "configuration": {
+    "prompt": "A slow camera pan across a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1280,
+    "height": 720,
+    "num_frames": 81,
+    "fps": 16,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "report_framework_statuses": {
+      "sglang": "unsupported",
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "sglang": "character animation needs a driving reference video; the request harness sends an image and prompt only",
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {},
+  "runs": []
+}

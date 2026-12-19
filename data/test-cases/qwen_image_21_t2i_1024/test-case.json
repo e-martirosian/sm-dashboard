@@ -1,0 +1,250 @@
+{
+  "id": "qwen_image_21_t2i_1024",
+  "model_id": "qwen-image-2-1",
+  "model": "Qwen/Qwen-Image-2.1",
+  "task": "text-to-image",
+  "label": "Qwen-Image-2.1 T2I 1024",
+  "configuration": {
+    "throughput": true,
+    "prompt": "A warehouse robot folds a blue cloth on a clean workbench.",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 40,
+    "guidance_scale": 1.0,
+    "request_extra": {
+      "output_format": "png"
+    },
+    "framework_request_extra": {
+      "sglang": {
+        "generator_device": "cpu"
+      }
+    },
+    "report_framework_statuses": {
+      "trtllm-visual": "unsupported",
+      "fastvideo": "unsupported"
+    },
+    "report_framework_reasons": {
+      "trtllm-visual": "TensorRT-LLM VisualGen carries a Qwen-Image pipeline (tensorrt_llm/_torch/visual_gen/models/qwen_image/) but nothing for the 2.1 architecture: a code search for QwenImage21 / Qwen-Image-2.1 over NVIDIA/TensorRT-LLM returns no hits, and the model is absent from pipeline_registry.py. Qwen-Image-2.1 is a distinct architecture (QwenImage21Pipeline / QwenImage21Transformer2DModel / AutoencoderKLQwenImage21 / Qwen3-VL encoder), so the existing Qwen-Image pipeline does not cover it.",
+      "fastvideo": "No Qwen-Image pipeline in FastVideo main (2b164405c3d1, 2026-10-07)."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --performance-mode speed",
+      "command_profiles": {
+        "default": {
+          "description": "Resident pipeline on one high-memory datacenter GPU.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode speed"
+        },
+        "h200-1gpu-resident": {
+          "description": "H200 resident, platform attention (FlashAttention on Hopper, no flag needed).",
+          "sglang_ref": "sglang 6ad78f22 (2026-09-21)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode speed",
+          "hardware": [
+            "h200",
+            "h100"
+          ]
+        },
+        "b300-1gpu-resident-fa-async-save": {
+          "description": "B300 resident with an explicit FlashAttention backend and async output save.",
+          "sglang_ref": "sglang main 15ef6758 + sgl-project/sglang#47465 #47466 #47467 (2026-10-30)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode speed --attention-backend fa --async-output-save",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "b200-1gpu-resident-fa": {
+          "description": "B200 resident with an explicit FlashAttention backend.",
+          "sglang_ref": "sglang 6ad78f22 (2026-09-21)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode speed --attention-backend fa",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "rtx5090-1gpu-encoder-layerwise-offload": {
+          "description": "RTX 5090 32GB: DiT and VAE resident, Qwen3-VL encoder streamed layerwise.",
+          "sglang_ref": "sglang 6ad78f22 (2026-09-21)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode manual --component-residency dit=resident text_encoder=layerwise-offload vae=resident --warmup-resolutions 1024x1024",
+          "hardware": [
+            "rtx5090"
+          ]
+        },
+        "rtx4090-1gpu-encoder-layerwise-offload": {
+          "description": "RTX 4090 24GB: DiT and VAE resident, Qwen3-VL encoder streamed layerwise.",
+          "sglang_ref": "sglang 6ad78f22 (2026-09-21)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode manual --component-residency dit=resident text_encoder=layerwise-offload vae=resident --warmup-resolutions 1024x1024",
+          "hardware": [
+            "rtx4090"
+          ]
+        },
+        "consumer-dit-layerwise-offload-reference": {
+          "description": "REFERENCE ONLY, never selected (no `hardware`, and the name carries no hardware token). The cookbook's own RTX 5090 recipe, kept for the A/B it lost.",
+          "sglang_ref": "sglang 6ad78f22 (2026-09-21)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode manual --dit-layerwise-offload true"
+        },
+        "cand-bcg": {
+          "description": "Breakable CUDA graphs captured at the served 1024x1024. Never selected on its own: A/B arm.",
+          "sglang_ref": "sglang 6ad78f22 (2026-09-21)",
+          "serve_args": "--model-type diffusion --warmup-mode server --performance-mode speed --attention-backend fa --enable-breakable-cuda-graph true --warmup-resolutions 1024x1024"
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "",
+      "command_profiles": {
+        "blackwell-cudnn-static": {
+          "description": "Blackwell: The selected command plus --no-diffusion-compile-dynamic.",
+          "serve_args": " --no-diffusion-compile-dynamic",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "vLLM-Omni's documented Qwen-Image-2.1 server (`vllm serve Qwen/Qwen-Image-2.1 --omni`): regional torch.compile plus CUDA-graph decode, both on by default.",
+          "serve_args": ""
+        },
+        "rtx5090-cpu-offload": {
+          "description": "One 32 GB RTX 5090: vLLM-Omni's model-level CPU offload on its eager decode path, cuDNN attention.",
+          "serve_args": "--enable-cpu-offload --no-enable-cuda-graph-decode",
+          "hardware": [
+            "rtx5090"
+          ]
+        },
+        "blackwell-cudnn": {
+          "description": "Datacenter Blackwell: cuDNN attention, the vLLM-Omni backend that measured fastest for Qwen-Image on B200 (FLASH_ATTN is Hopper-only there).",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "cand-static": {
+          "description": "The selected command plus --no-diffusion-compile-dynamic. Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": " --no-diffusion-compile-dynamic"
+        },
+        "cand-trtllm-attn": {
+          "description": "TRTLLM_ATTN (vLLM-Omni's Blackwell default at head_dim 128). Never selected on its own: A/B arm.",
+          "serve_args": " --no-diffusion-compile-dynamic"
+        }
+      }
+    },
+    "lightx2v": {
+      "serve_args": "",
+      "command_profiles": {
+        "b300-sdpa-noprof": {
+          "description": "B300: blackwell-sdpa with PROFILING_DEBUG_LEVEL=0 (LightX2V's default level 2 synchronizes the device and logs around every denoise step).",
+          "serve_args": "",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "blackwell-sdpa": {
+          "description": "torch SDPA attention; everything else kept.",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "Upstream's own general Qwen-Image-2.1 config: FlashAttention3, FlashInfer RoPE, Triton LayerNorm/modulation, fused QK RMSNorm and fused block ops.",
+          "serve_args": ""
+        },
+        "h200-1gpu-fa3": {
+          "description": "H200: upstream's general config unchanged (FA3 is a Hopper kernel).",
+          "serve_args": "",
+          "hardware": [
+            "h200",
+            "h100"
+          ]
+        },
+        "blackwell-1gpu-fa2": {
+          "description": "Blackwell: upstream's general config with FlashAttention2 in place of FA3.",
+          "serve_args": "",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "rtx5090-1gpu-fa2": {
+          "description": "RTX 5090: upstream's own lossless 5090 config -- FlashAttention2 plus text-encoder CPU offload.",
+          "serve_args": "",
+          "hardware": [
+            "rtx5090"
+          ]
+        },
+        "cand-vae-compile": {
+          "description": "VAE compile on top (vae_use_compile, used by upstream's qwen_image_21 5090 configs). Never selected on its own: A/B arm, picked with --hardware-profile <name>."
+        },
+        "cand-sdpa": {
+          "description": "torch SDPA attention; everything else kept. Never selected on its own: A/B arm.",
+          "serve_args": ""
+        },
+        "cand-noprof": {
+          "description": "blackwell-sdpa plus PROFILING_DEBUG_LEVEL=0 (no per-step device synchronize and log line). Never selected on its own: A/B arm.",
+          "serve_args": ""
+        }
+      }
+    },
+    "comfyui": {
+      "serve_args": "",
+      "command_profiles": {
+        "blackwell-gpuonly-compile": {
+          "description": "Blackwell: TorchCompileModel with --gpu-only (the switch that avoids the cuda_stream failure).",
+          "serve_args": "--gpu-only",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "ComfyUI master, core nodes only, the model's official workflow with full-precision weights.",
+          "serve_args": ""
+        },
+        "blackwell-gpuonly": {
+          "description": "Blackwell: the default graph with every model resident on the GPU (--gpu-only).",
+          "serve_args": "--gpu-only",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "cand-compile-gpuonly": {
+          "description": "TorchCompileModel with --gpu-only (the switch that avoids the cuda_stream failure). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--gpu-only"
+        },
+        "cand-gpuonly": {
+          "description": "Eager with --gpu-only: every model stored and run on the card (placement only). Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--gpu-only"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "local",
+      "path": "runs/local/public_result.json",
+      "timestamp": "2026-12-19T00:11:05.806560+00:00",
+      "hardware": "a3"
+    }
+  ]
+}

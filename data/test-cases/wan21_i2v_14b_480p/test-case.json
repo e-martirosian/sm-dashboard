@@ -1,0 +1,38 @@
+{
+  "id": "wan21_i2v_14b_480p",
+  "model_id": "wan2-1-i2v-14b-480p-diffusers",
+  "model": "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers",
+  "task": "image-to-video",
+  "label": "Wan2.1-I2V-14B-480P-Diffusers",
+  "configuration": {
+    "prompt": "A slow camera pan across a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 832,
+    "height": 480,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "num_frames": 81,
+    "fps": 16,
+    "report_framework_statuses": {
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": ""
+    }
+  },
+  "runs": []
+}

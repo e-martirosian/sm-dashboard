@@ -1,0 +1,36 @@
+{
+  "id": "kandinsky6_vsr",
+  "model_id": "kandinsky-6-0-vsr-distilled2steps-5s-diffusers",
+  "model": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+  "task": "video-super-resolution",
+  "label": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+  "configuration": {
+    "prompt": "A slow camera pan across a futuristic city at dusk, neon lights reflecting on wet streets",
+    "width": 1280,
+    "height": 720,
+    "seed": 42,
+    "num_gpus": 1,
+    "num_inference_steps": 2,
+    "guidance_scale": 1.0,
+    "num_frames": 121,
+    "fps": 24,
+    "report_framework_statuses": {
+      "sglang": "unsupported",
+      "vllm-omni": "not_run",
+      "lightx2v": "not_run",
+      "trtllm-visual": "not_run",
+      "comfyui": "not_run",
+      "fastvideo": "not_run"
+    },
+    "report_framework_reasons": {
+      "sglang": "VSR, not a generative T2V/I2V model",
+      "vllm-omni": "not yet validated",
+      "lightx2v": "not yet validated",
+      "trtllm-visual": "not yet validated",
+      "comfyui": "not yet validated",
+      "fastvideo": "not yet validated"
+    }
+  },
+  "frameworks": {},
+  "runs": []
+}

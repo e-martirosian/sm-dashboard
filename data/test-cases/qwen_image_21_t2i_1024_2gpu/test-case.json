@@ -1,0 +1,147 @@
+{
+  "id": "qwen_image_21_t2i_1024_2gpu",
+  "model_id": "qwen-image-2-1",
+  "model": "Qwen/Qwen-Image-2.1",
+  "task": "text-to-image",
+  "label": "Qwen-Image-2.1 T2I 1024",
+  "configuration": {
+    "prompt": "A warehouse robot folds a blue cloth on a clean workbench.",
+    "width": 1024,
+    "height": 1024,
+    "seed": 42,
+    "num_gpus": 2,
+    "num_inference_steps": 40,
+    "guidance_scale": 1.0,
+    "request_extra": {
+      "output_format": "png"
+    },
+    "framework_request_extra": {
+      "sglang": {
+        "generator_device": "cpu"
+      }
+    },
+    "report_framework_statuses": {
+      "lightx2v": "no_profile",
+      "trtllm-visual": "unsupported",
+      "comfyui": "not_run",
+      "fastvideo": "unsupported"
+    },
+    "report_framework_reasons": {
+      "lightx2v": "No validated two-GPU LightX2V command for Qwen-Image-2.1 yet (its upstream configs for this model are single-GPU) (2026-10-10).",
+      "trtllm-visual": "TensorRT-LLM VisualGen carries a Qwen-Image pipeline (tensorrt_llm/_torch/visual_gen/models/qwen_image/) but nothing for the 2.1 architecture: a code search for QwenImage21 / Qwen-Image-2.1 over NVIDIA/TensorRT-LLM returns no hits, and the model is absent from pipeline_registry.py. Qwen-Image-2.1 is a distinct architecture (QwenImage21Pipeline / QwenImage21Transformer2DModel / AutoencoderKLQwenImage21 / Qwen3-VL encoder), so the existing Qwen-Image pipeline does not cover it.",
+      "comfyui": "ComfyUI's only multi-GPU path splits CFG branches, and this case runs without CFG, so a two-GPU cell would be its one-GPU cell.",
+      "fastvideo": "No Qwen-Image pipeline in FastVideo main (2b164405c3d1, 2026-10-07)."
+    }
+  },
+  "frameworks": {
+    "sglang": {
+      "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 2 --performance-mode speed",
+      "command_profiles": {
+        "gb300-2gpu-tp2": {
+          "description": "GB300: TP2, the fastest measured layout on this box.",
+          "sglang_ref": "main 3831e7e09 + sglang#43565 #43568 #43577 #43575 #43576 #43584 #43586 (GB300 rerun tree)",
+          "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 1 --tp-size 2 --performance-mode speed --attention-backend fa",
+          "hardware": [
+            "gb300",
+            "b300"
+          ]
+        },
+        "default": {
+          "description": "Ulysses-2, resident (the cookbook's b200-2-ulysses topology).",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 2 --performance-mode speed"
+        },
+        "b200-2gpu-ulysses-fa": {
+          "description": "Blackwell: Ulysses-2 with FlashAttention, as the 1-GPU B200 profile pins fa.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 2 --performance-mode speed --attention-backend fa",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "tp2-candidate": {
+          "description": "TP2 alternative for the tuning A/B (cookbook b200-2-tp). Never selected: no hardware tag.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --tp-size 2 --performance-mode speed"
+        },
+        "cand-bcg": {
+          "description": "Breakable CUDA graphs captured at the served 1024x1024. Never selected on its own: A/B arm.",
+          "sglang_ref": "main 3831e7e09 + sglang#43565 #43568 #43577 #43575 #43576 #43584 #43586 (GB300 rerun tree)",
+          "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 1 --tp-size 2 --performance-mode speed --attention-backend fa --enable-breakable-cuda-graph true --warmup-resolutions 1024x1024"
+        },
+        "cand-u4": {
+          "description": "Ulysses 4 on four GPUs. Never selected on its own: A/B arm.",
+          "sglang_ref": "current-main",
+          "serve_args": "--model-type diffusion --warmup-mode server --ulysses-degree 4 --performance-mode speed --attention-backend fa"
+        }
+      }
+    },
+    "vllm-omni": {
+      "serve_args": "",
+      "command_profiles": {
+        "b300-usp2-static-a2a": {
+          "description": "B300: blackwell-cudnn-static plus --ulysses-a2a-permute (copy-engine Ulysses exchange, vllm-omni #9922).",
+          "serve_args": "--usp 2 --no-diffusion-compile-dynamic --ulysses-a2a-permute",
+          "hardware": [
+            "b300"
+          ]
+        },
+        "blackwell-cudnn-static": {
+          "description": "Blackwell: The selected command plus --no-diffusion-compile-dynamic.",
+          "serve_args": "--usp 2 --no-diffusion-compile-dynamic",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "default": {
+          "description": "vLLM-Omni's documented Qwen-Image-2.1 server (`vllm serve Qwen/Qwen-Image-2.1 --omni`): regional torch.compile plus CUDA-graph decode, both on by default.",
+          "serve_args": "--usp 2"
+        },
+        "blackwell-cudnn": {
+          "description": "Datacenter Blackwell: cuDNN attention, the vLLM-Omni backend that measured fastest for Qwen-Image on B200 (FLASH_ATTN is Hopper-only there).",
+          "serve_args": "--usp 2",
+          "hardware": [
+            "b200",
+            "gb200",
+            "b300",
+            "gb300"
+          ]
+        },
+        "cand-static": {
+          "description": "The selected command plus --no-diffusion-compile-dynamic. Never selected on its own: A/B arm, picked with --hardware-profile <name>.",
+          "serve_args": "--usp 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-tp2": {
+          "description": "Tensor parallel 2 (the recipe's multi-GPU path). Never selected on its own: A/B arm.",
+          "serve_args": "--tensor-parallel-size 2 --no-diffusion-compile-dynamic"
+        },
+        "cand-usp2-permute": {
+          "description": "Ulysses 2 with the permute-free symmetric-memory all-to-all (does not change the attention math). Never selected on its own: A/B arm.",
+          "serve_args": "--usp 2 --ulysses-a2a-permute --no-diffusion-compile-dynamic"
+        },
+        "cand-a2a-permute": {
+          "description": "blackwell-cudnn-static plus --ulysses-a2a-permute (copy-engine Ulysses exchange). Never selected on its own: A/B arm.",
+          "serve_args": "--usp 2 --no-diffusion-compile-dynamic --ulysses-a2a-permute"
+        },
+        "cand-tetp2": {
+          "description": "blackwell-cudnn-static plus --text-encoder-tp-size 2 (text encoder sharded across the two DiT ranks, #9438). Never selected on its own: A/B arm.",
+          "serve_args": "--usp 2 --no-diffusion-compile-dynamic --text-encoder-tp-size 2"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "local",
+      "path": "runs/local/public_result.json",
+      "timestamp": "2026-12-19T00:11:05.806560+00:00",
+      "hardware": "a3"
+    }
+  ]
+}

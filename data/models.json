@@ -1,4 +1,1371 @@
 {
-  "generated_at": null,
-  "models": []
+  "models": [
+    {
+      "id": "helios-base",
+      "organization": "BestWishYsh",
+      "name": "Helios-Base",
+      "canonical": "BestWishYsh/Helios-Base",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "helios_base_t2v",
+          "path": "test-cases/helios_base_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "helios-distilled",
+      "organization": "BestWishYsh",
+      "name": "Helios-Distilled",
+      "canonical": "BestWishYsh/Helios-Distilled",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "helios_distilled_t2v",
+          "path": "test-cases/helios_distilled_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "helios-mid",
+      "organization": "BestWishYsh",
+      "name": "Helios-Mid",
+      "canonical": "BestWishYsh/Helios-Mid",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "helios_mid_t2v",
+          "path": "test-cases/helios_mid_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ideogram-4",
+      "organization": "Comfy-Org",
+      "name": "Ideogram-4",
+      "canonical": "Comfy-Org/Ideogram-4",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "comfy_ideogram4_t2i",
+          "path": "test-cases/comfy_ideogram4_t2i/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-video-2-0-5b-720p",
+      "organization": "Efficient-Large-Model",
+      "name": "SANA-Video_2.0_5B_720p",
+      "canonical": "Efficient-Large-Model/SANA-Video_2.0_5B_720p",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "sana_video_20_5b_t2v_720p",
+          "path": "test-cases/sana_video_20_5b_t2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-video-2b-480p-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "SANA-Video_2B_480p_diffusers",
+      "canonical": "Efficient-Large-Model/SANA-Video_2B_480p_diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "sana_video_2b_t2v_480p",
+          "path": "test-cases/sana_video_2b_t2v_480p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-wm-bidirectional",
+      "organization": "Efficient-Large-Model",
+      "name": "SANA-WM_bidirectional",
+      "canonical": "Efficient-Large-Model/SANA-WM_bidirectional",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "sana_wm_bidirectional_t2v",
+          "path": "test-cases/sana_wm_bidirectional_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-wm-streaming",
+      "organization": "Efficient-Large-Model",
+      "name": "SANA-WM_streaming",
+      "canonical": "Efficient-Large-Model/SANA-WM_streaming",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "sana_wm_streaming_t2v",
+          "path": "test-cases/sana_wm_streaming_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana1-5-1-6b-1024px-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "SANA1.5_1.6B_1024px_diffusers",
+      "canonical": "Efficient-Large-Model/SANA1.5_1.6B_1024px_diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sana15_1_6b_t2i_1024",
+          "path": "test-cases/sana15_1_6b_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana1-5-4-8b-1024px-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "SANA1.5_4.8B_1024px_diffusers",
+      "canonical": "Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sana15_4_8b_t2i_1024",
+          "path": "test-cases/sana15_4_8b_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-1600m-1024px-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "Sana_1600M_1024px_diffusers",
+      "canonical": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sana_1600m_1024px_t2i_1024",
+          "path": "test-cases/sana_1600m_1024px_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-1600m-512px-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "Sana_1600M_512px_diffusers",
+      "canonical": "Efficient-Large-Model/Sana_1600M_512px_diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sana_1600m_512px_t2i_1024",
+          "path": "test-cases/sana_1600m_512px_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-600m-1024px-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "Sana_600M_1024px_diffusers",
+      "canonical": "Efficient-Large-Model/Sana_600M_1024px_diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sana_600m_1024px_t2i_1024",
+          "path": "test-cases/sana_600m_1024px_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sana-600m-512px-diffusers",
+      "organization": "Efficient-Large-Model",
+      "name": "Sana_600M_512px_diffusers",
+      "canonical": "Efficient-Large-Model/Sana_600M_512px_diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sana_600m_512px_t2i_1024",
+          "path": "test-cases/sana_600m_512px_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "fasthunyuan-diffusers",
+      "organization": "FastVideo",
+      "name": "FastHunyuan-diffusers",
+      "canonical": "FastVideo/FastHunyuan-diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "fasthunyuan_t2v",
+          "path": "test-cases/fasthunyuan_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "fastvideo-fasth3-8-step-v2",
+      "organization": "FastVideo",
+      "name": "FastVideo-FastH3-8-Step-V2",
+      "canonical": "FastVideo/FastVideo-FastH3-8-Step-V2",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "minimax_h3_fasth3_v2_t2va_5s",
+          "path": "test-cases/minimax_h3_fasth3_v2_t2va_5s/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "fastvideo-fasth3-omni-8-step-v1",
+      "organization": "FastVideo",
+      "name": "FastVideo-FastH3-Omni-8-Step-V1",
+      "canonical": "FastVideo/FastVideo-FastH3-Omni-8-Step-V1",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "fasth3_omni_t2v",
+          "path": "test-cases/fasth3_omni_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "fastwan2-2-ti2v-5b-fullattn-diffusers",
+      "organization": "FastVideo",
+      "name": "FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "canonical": "FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_ti2v_5b_fullattn",
+          "path": "test-cases/wan22_ti2v_5b_fullattn/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "lingbot-world-fast-diffusers",
+      "organization": "FastVideo",
+      "name": "LingBot-World-Fast-Diffusers",
+      "canonical": "FastVideo/LingBot-World-Fast-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "lingbot_world_t2v",
+          "path": "test-cases/lingbot_world_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "firered-image-edit-1-0",
+      "organization": "FireRedTeam",
+      "name": "FireRed-Image-Edit-1.0",
+      "canonical": "FireRedTeam/FireRed-Image-Edit-1.0",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "firered_image_edit_10_1024",
+          "path": "test-cases/firered_image_edit_10_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "firered-image-edit-1-1",
+      "organization": "FireRedTeam",
+      "name": "FireRed-Image-Edit-1.1",
+      "canonical": "FireRedTeam/FireRed-Image-Edit-1.1",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "firered_image_edit_11_1024",
+          "path": "test-cases/firered_image_edit_11_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1-image",
+      "organization": "HiDream-ai",
+      "name": "HiDream-O1-Image",
+      "canonical": "HiDream-ai/HiDream-O1-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "hidream_o1_image_t2i_1024",
+          "path": "test-cases/hidream_o1_image_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "hidream-o1-image-dev-2604",
+      "organization": "HiDream-ai",
+      "name": "HiDream-O1-Image-Dev-2604",
+      "canonical": "HiDream-ai/HiDream-O1-Image-Dev-2604",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "hidream_o1_image_dev_2604_t2i_1024",
+          "path": "test-cases/hidream_o1_image_dev_2604_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "turbowan2-1-t2v-1-3b-diffusers",
+      "organization": "IPostYellow",
+      "name": "TurboWan2.1-T2V-1.3B-Diffusers",
+      "canonical": "IPostYellow/TurboWan2.1-T2V-1.3B-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "turbowan21_t2v_13b",
+          "path": "test-cases/turbowan21_t2v_13b/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ltx-2",
+      "organization": "Lightricks",
+      "name": "LTX-2",
+      "canonical": "Lightricks/LTX-2",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "ltx2_t2v_720p",
+          "path": "test-cases/ltx2_t2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ltx-2-3",
+      "organization": "Lightricks",
+      "name": "LTX-2.3",
+      "canonical": "Lightricks/LTX-2.3",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "ltx23_t2v_720p",
+          "path": "test-cases/ltx23_t2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ltx-2-5-diffusers",
+      "organization": "Lightricks",
+      "name": "LTX-2.5-Diffusers",
+      "canonical": "Lightricks/LTX-2.5-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "ltx2.5_twostage_t2v_2gpus",
+          "path": "test-cases/ltx2.5_twostage_t2v_2gpus/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3",
+      "organization": "MiniMaxAI",
+      "name": "MiniMax-H3",
+      "canonical": "MiniMaxAI/MiniMax-H3",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "minimax_h3_ref2va_5s",
+          "path": "test-cases/minimax_h3_ref2va_5s/test-case.json"
+        },
+        {
+          "id": "minimax_h3_t2va_480p_1gpu",
+          "path": "test-cases/minimax_h3_t2va_480p_1gpu/test-case.json"
+        },
+        {
+          "id": "minimax_h3_t2va_5s",
+          "path": "test-cases/minimax_h3_t2va_5s/test-case.json"
+        },
+        {
+          "id": "minimax_h3_t2va_5s_4gpu",
+          "path": "test-cases/minimax_h3_t2va_5s_4gpu/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "vdn-minimax-h3",
+      "organization": "OpenVDN",
+      "name": "vdn-minimax-h3",
+      "canonical": "OpenVDN/vdn-minimax-h3",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "vdn_minimax_h3_t2v",
+          "path": "test-cases/vdn_minimax_h3_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "pika-h3-flex",
+      "organization": "Pika-Labs",
+      "name": "Pika-H3-Flex",
+      "canonical": "Pika-Labs/Pika-H3-Flex",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "pika_h3_flex_t2v",
+          "path": "test-cases/pika_h3_flex_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image",
+      "organization": "Qwen",
+      "name": "Qwen-Image",
+      "canonical": "Qwen/Qwen-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "qwen_image_t2i_1024",
+          "path": "test-cases/qwen_image_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-2-1",
+      "organization": "Qwen",
+      "name": "Qwen-Image-2.1",
+      "canonical": "Qwen/Qwen-Image-2.1",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "qwen_image_21_edit_1024",
+          "path": "test-cases/qwen_image_21_edit_1024/test-case.json"
+        },
+        {
+          "id": "qwen_image_21_t2i_1024",
+          "path": "test-cases/qwen_image_21_t2i_1024/test-case.json"
+        },
+        {
+          "id": "qwen_image_21_t2i_1024_2gpu",
+          "path": "test-cases/qwen_image_21_t2i_1024_2gpu/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-2512",
+      "organization": "Qwen",
+      "name": "Qwen-Image-2512",
+      "canonical": "Qwen/Qwen-Image-2512",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "qwen_image_2512_1024",
+          "path": "test-cases/qwen_image_2512_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-edit",
+      "organization": "Qwen",
+      "name": "Qwen-Image-Edit",
+      "canonical": "Qwen/Qwen-Image-Edit",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "qwen_image_edit_1024",
+          "path": "test-cases/qwen_image_edit_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-edit-2509",
+      "organization": "Qwen",
+      "name": "Qwen-Image-Edit-2509",
+      "canonical": "Qwen/Qwen-Image-Edit-2509",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "qwen_image_edit_2509_1024",
+          "path": "test-cases/qwen_image_edit_2509_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-edit-2511",
+      "organization": "Qwen",
+      "name": "Qwen-Image-Edit-2511",
+      "canonical": "Qwen/Qwen-Image-Edit-2511",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "qwen_image_edit_2511_1024",
+          "path": "test-cases/qwen_image_edit_2511_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-layered",
+      "organization": "Qwen",
+      "name": "Qwen-Image-Layered",
+      "canonical": "Qwen/Qwen-Image-Layered",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "qwen_image_layered_1024",
+          "path": "test-cases/qwen_image_layered_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "longlive-2-0-5b-diffusers",
+      "organization": "Rabinovich",
+      "name": "LongLive-2.0-5B-Diffusers",
+      "canonical": "Rabinovich/LongLive-2.0-5B-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "longlive2_t2v",
+          "path": "test-cases/longlive2_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "z-image",
+      "organization": "Tongyi-MAI",
+      "name": "Z-Image",
+      "canonical": "Tongyi-MAI/Z-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "zimage_t2i_1024",
+          "path": "test-cases/zimage_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "z-image-turbo",
+      "organization": "Tongyi-MAI",
+      "name": "Z-Image-Turbo",
+      "canonical": "Tongyi-MAI/Z-Image-Turbo",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "zimage_turbo_t2i_1024",
+          "path": "test-cases/zimage_turbo_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-1-i2v-14b-480p-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.1-I2V-14B-480P-Diffusers",
+      "canonical": "Wan-AI/Wan2.1-I2V-14B-480P-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "wan21_i2v_14b_480p",
+          "path": "test-cases/wan21_i2v_14b_480p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-1-i2v-14b-720p-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.1-I2V-14B-720P-Diffusers",
+      "canonical": "Wan-AI/Wan2.1-I2V-14B-720P-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "wan21_i2v_14b_720p",
+          "path": "test-cases/wan21_i2v_14b_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-1-t2v-1-3b-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.1-T2V-1.3B-Diffusers",
+      "canonical": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "wan21_t2v_13b_720p",
+          "path": "test-cases/wan21_t2v_13b_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-1-t2v-14b-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.1-T2V-14B-Diffusers",
+      "canonical": "Wan-AI/Wan2.1-T2V-14B-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "wan21_t2v_14b_720p",
+          "path": "test-cases/wan21_t2v_14b_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-2-animate-2-14b-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.2-Animate-2-14B-Diffusers",
+      "canonical": "Wan-AI/Wan2.2-Animate-2-14B-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_animate_14b",
+          "path": "test-cases/wan22_animate_14b/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-2-animate-2-14b-distilled-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.2-Animate-2-14B-Distilled-Diffusers",
+      "canonical": "Wan-AI/Wan2.2-Animate-2-14B-Distilled-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_animate_14b_distilled",
+          "path": "test-cases/wan22_animate_14b_distilled/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-2-i2v-a14b-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.2-I2V-A14B-Diffusers",
+      "canonical": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_i2v_a14b_720p",
+          "path": "test-cases/wan22_i2v_a14b_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-2-t2v-a14b-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.2-T2V-A14B-Diffusers",
+      "canonical": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_t2v_a14b_720p",
+          "path": "test-cases/wan22_t2v_a14b_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-2-ti2v-5b-diffusers",
+      "organization": "Wan-AI",
+      "name": "Wan2.2-TI2V-5B-Diffusers",
+      "canonical": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_ti2v_5b_720p",
+          "path": "test-cases/wan22_ti2v_5b_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ernie-image",
+      "organization": "baidu",
+      "name": "ERNIE-Image",
+      "canonical": "baidu/ERNIE-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ernie_image_t2i_1024",
+          "path": "test-cases/ernie_image_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-1-dev",
+      "organization": "black-forest-labs",
+      "name": "FLUX.1-dev",
+      "canonical": "black-forest-labs/FLUX.1-dev",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux1_dev_t2i_1024",
+          "path": "test-cases/flux1_dev_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-dev",
+      "organization": "black-forest-labs",
+      "name": "FLUX.2-dev",
+      "canonical": "black-forest-labs/FLUX.2-dev",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux2_dev_t2i_1024",
+          "path": "test-cases/flux2_dev_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-dev-nvfp4",
+      "organization": "black-forest-labs",
+      "name": "FLUX.2-dev-NVFP4",
+      "canonical": "black-forest-labs/FLUX.2-dev-NVFP4",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux2_dev_nvfp4_t2i_1024",
+          "path": "test-cases/flux2_dev_nvfp4_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-klein-4b",
+      "organization": "black-forest-labs",
+      "name": "FLUX.2-klein-4B",
+      "canonical": "black-forest-labs/FLUX.2-klein-4B",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux2_klein_4b_t2i_1024",
+          "path": "test-cases/flux2_klein_4b_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-klein-9b",
+      "organization": "black-forest-labs",
+      "name": "FLUX.2-klein-9B",
+      "canonical": "black-forest-labs/FLUX.2-klein-9B",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux2_klein_9b_t2i_1024",
+          "path": "test-cases/flux2_klein_9b_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-klein-base-9b",
+      "organization": "black-forest-labs",
+      "name": "FLUX.2-klein-base-9B",
+      "canonical": "black-forest-labs/FLUX.2-klein-base-9B",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux2_klein_base_9b_t2i_1024",
+          "path": "test-cases/flux2_klein_base_9b_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-3-image-klein",
+      "organization": "black-forest-labs",
+      "name": "flux-3-image-klein",
+      "canonical": "black-forest-labs/flux-3-image-klein",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux3_image_klein_t2i_1024",
+          "path": "test-cases/flux3_image_klein_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "flux-3-image-klein-base",
+      "organization": "black-forest-labs",
+      "name": "flux-3-image-klein-base",
+      "canonical": "black-forest-labs/flux-3-image-klein-base",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "flux3_klein_base_t2i_1024",
+          "path": "test-cases/flux3_klein_base_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "anima-base-v1-0-diffusers",
+      "organization": "circlestone-labs",
+      "name": "Anima-Base-v1.0-Diffusers",
+      "canonical": "circlestone-labs/Anima-Base-v1.0-Diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "anima_base_t2i_1024",
+          "path": "test-cases/anima_base_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ideogram-v4-fast",
+      "organization": "fal",
+      "name": "ideogram-v4-fast",
+      "canonical": "fal/ideogram-v4-fast",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ideogram4_fal_fast_t2i_1024",
+          "path": "test-cases/ideogram4_fal_fast_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ideogram-v4-instant",
+      "organization": "fal",
+      "name": "ideogram-v4-instant",
+      "canonical": "fal/ideogram-v4-instant",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ideogram4_fal_instant_t2i_1024",
+          "path": "test-cases/ideogram4_fal_instant_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "hunyuanvideo",
+      "organization": "hunyuanvideo-community",
+      "name": "HunyuanVideo",
+      "canonical": "hunyuanvideo-community/HunyuanVideo",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "hunyuanvideo_t2v_720p",
+          "path": "test-cases/hunyuanvideo_t2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ideogram-4-fp8",
+      "organization": "ideogram-ai",
+      "name": "ideogram-4-fp8",
+      "canonical": "ideogram-ai/ideogram-4-fp8",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ideogram4_t2i_1024_2gpu_tp",
+          "path": "test-cases/ideogram4_t2i_1024_2gpu_tp/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ideogram-4-nf4",
+      "organization": "ideogram-ai",
+      "name": "ideogram-4-nf4",
+      "canonical": "ideogram-ai/ideogram-4-nf4",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ideogram4_nf4_t2i_1024",
+          "path": "test-cases/ideogram4_nf4_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "llada-image",
+      "organization": "inclusionAI",
+      "name": "LLaDA-Image",
+      "canonical": "inclusionAI/LLaDA-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "llada_image_t2i_1024",
+          "path": "test-cases/llada_image_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ming-image-0-1-design",
+      "organization": "inclusionAI",
+      "name": "Ming-Image-0.1-Design",
+      "canonical": "inclusionAI/Ming-Image-0.1-Design",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ming_image_design_t2i_1024",
+          "path": "test-cases/ming_image_design_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "ming-image-0-1-design-layer",
+      "organization": "inclusionAI",
+      "name": "Ming-Image-0.1-Design-Layer",
+      "canonical": "inclusionAI/Ming-Image-0.1-Design-Layer",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "ming_image_design_layer_t2i_1024",
+          "path": "test-cases/ming_image_design_layer_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "joyai-echo",
+      "organization": "jd-opensource",
+      "name": "JoyAI-Echo",
+      "canonical": "jd-opensource/JoyAI-Echo",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "joyai_echo_1024",
+          "path": "test-cases/joyai_echo_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "joyai-image-edit-diffusers",
+      "organization": "jdopensource",
+      "name": "JoyAI-Image-Edit-Diffusers",
+      "canonical": "jdopensource/JoyAI-Image-Edit-Diffusers",
+      "task": "image-edit",
+      "test_cases": [
+        {
+          "id": "joyai_image_edit_1024",
+          "path": "test-cases/joyai_image_edit_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "kandinsky-6-0-pro-5s-diffusers",
+      "organization": "kandinskylab",
+      "name": "Kandinsky-6.0-Pro-5s-Diffusers",
+      "canonical": "kandinskylab/Kandinsky-6.0-Pro-5s-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "kandinsky6_pro_t2v_5s",
+          "path": "test-cases/kandinsky6_pro_t2v_5s/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "kandinsky-6-0-pro-distill-5s-diffusers",
+      "organization": "kandinskylab",
+      "name": "Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "canonical": "kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "kandinsky6_pro_distill_t2v_5s",
+          "path": "test-cases/kandinsky6_pro_distill_t2v_5s/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "kandinsky-6-0-vsr-distilled2steps-5s-diffusers",
+      "organization": "kandinskylab",
+      "name": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+      "canonical": "kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers",
+      "task": "video-super-resolution",
+      "test_cases": [
+        {
+          "id": "kandinsky6_vsr",
+          "path": "test-cases/kandinsky6_vsr/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "krea-2-raw",
+      "organization": "krea",
+      "name": "Krea-2-Raw",
+      "canonical": "krea/Krea-2-Raw",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "krea2_raw_t2i_1024",
+          "path": "test-cases/krea2_raw_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "krea-2-turbo",
+      "organization": "krea",
+      "name": "Krea-2-Turbo",
+      "canonical": "krea/Krea-2-Turbo",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "krea2_turbo_t2i_1024",
+          "path": "test-cases/krea2_turbo_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "longcat-image",
+      "organization": "meituan-longcat",
+      "name": "LongCat-Image",
+      "canonical": "meituan-longcat/LongCat-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "longcat_image_t2i_1024",
+          "path": "test-cases/longcat_image_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "longcat-image-edit",
+      "organization": "meituan-longcat",
+      "name": "LongCat-Image-Edit",
+      "canonical": "meituan-longcat/LongCat-Image-Edit",
+      "task": "image-to-image",
+      "test_cases": [
+        {
+          "id": "longcat_image_edit_1024",
+          "path": "test-cases/longcat_image_edit_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "longcat-image-edit-turbo",
+      "organization": "meituan-longcat",
+      "name": "LongCat-Image-Edit-Turbo",
+      "canonical": "meituan-longcat/LongCat-Image-Edit-Turbo",
+      "task": "image-to-image",
+      "test_cases": [
+        {
+          "id": "longcat_image_edit_turbo_1024",
+          "path": "test-cases/longcat_image_edit_turbo_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-edge",
+      "organization": "nvidia",
+      "name": "Cosmos3-Edge",
+      "canonical": "nvidia/Cosmos3-Edge",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_edge_t2v_720p",
+          "path": "test-cases/cosmos3_edge_t2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-nano",
+      "organization": "nvidia",
+      "name": "Cosmos3-Nano",
+      "canonical": "nvidia/Cosmos3-Nano",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "cosmos3_nano_i2v_720p_189f",
+          "path": "test-cases/cosmos3_nano_i2v_720p_189f/test-case.json"
+        },
+        {
+          "id": "cosmos3_nano_t2i_720p",
+          "path": "test-cases/cosmos3_nano_t2i_720p/test-case.json"
+        },
+        {
+          "id": "cosmos3_nano_t2v_720p_189f",
+          "path": "test-cases/cosmos3_nano_t2v_720p_189f/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-nano-sim-auto",
+      "organization": "nvidia",
+      "name": "Cosmos3-Nano-Sim-Auto",
+      "canonical": "nvidia/Cosmos3-Nano-Sim-Auto",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_nano_sim_auto_t2v",
+          "path": "test-cases/cosmos3_nano_sim_auto_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-nano-sim-bimanual",
+      "organization": "nvidia",
+      "name": "Cosmos3-Nano-Sim-Bimanual",
+      "canonical": "nvidia/Cosmos3-Nano-Sim-Bimanual",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_nano_sim_bimanual_t2v",
+          "path": "test-cases/cosmos3_nano_sim_bimanual_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-nano-sim-depth",
+      "organization": "nvidia",
+      "name": "Cosmos3-Nano-Sim-Depth",
+      "canonical": "nvidia/Cosmos3-Nano-Sim-Depth",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_nano_sim_depth_t2v",
+          "path": "test-cases/cosmos3_nano_sim_depth_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-nano-sim-transfer",
+      "organization": "nvidia",
+      "name": "Cosmos3-Nano-Sim-Transfer",
+      "canonical": "nvidia/Cosmos3-Nano-Sim-Transfer",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_nano_sim_transfer_t2v",
+          "path": "test-cases/cosmos3_nano_sim_transfer_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-nano-transfer-auto",
+      "organization": "nvidia",
+      "name": "Cosmos3-Nano-Transfer-Auto",
+      "canonical": "nvidia/Cosmos3-Nano-Transfer-Auto",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_nano_transfer_auto_t2v",
+          "path": "test-cases/cosmos3_nano_transfer_auto_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-super",
+      "organization": "nvidia",
+      "name": "Cosmos3-Super",
+      "canonical": "nvidia/Cosmos3-Super",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_super_t2v_720p",
+          "path": "test-cases/cosmos3_super_t2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-super-image2video",
+      "organization": "nvidia",
+      "name": "Cosmos3-Super-Image2Video",
+      "canonical": "nvidia/Cosmos3-Super-Image2Video",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "cosmos3_super_i2v_720p",
+          "path": "test-cases/cosmos3_super_i2v_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "cosmos3-super-text2image",
+      "organization": "nvidia",
+      "name": "Cosmos3-Super-Text2Image",
+      "canonical": "nvidia/Cosmos3-Super-Text2Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "cosmos3_super_t2i_720p",
+          "path": "test-cases/cosmos3_super_t2i_720p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image-nvfp4",
+      "organization": "nvidia",
+      "name": "Qwen-Image-NVFP4",
+      "canonical": "nvidia/Qwen-Image-NVFP4",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "qwen_image_nvfp4_t2i_1024",
+          "path": "test-cases/qwen_image_nvfp4_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-2-t2v-a14b-diffusers-nvfp4",
+      "organization": "nvidia",
+      "name": "Wan2.2-T2V-A14B-Diffusers-NVFP4",
+      "canonical": "nvidia/Wan2.2-T2V-A14B-Diffusers-NVFP4",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "wan22_t2v_a14b_nvfp4",
+          "path": "test-cases/wan22_t2v_a14b_nvfp4/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "moss-image-base",
+      "organization": "openmoss",
+      "name": "MOSS-Image-Base",
+      "canonical": "openmoss/MOSS-Image-Base",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "moss_image_base_t2i_1024",
+          "path": "test-cases/moss_image_base_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "moss-image-sft",
+      "organization": "openmoss",
+      "name": "MOSS-Image-SFT",
+      "canonical": "openmoss/MOSS-Image-SFT",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "moss_image_sft_t2i_1024",
+          "path": "test-cases/moss_image_sft_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "mova-360p",
+      "organization": "openmoss",
+      "name": "MOVA-360p",
+      "canonical": "openmoss/MOVA-360p",
+      "task": "text-image-to-video",
+      "test_cases": [
+        {
+          "id": "mova_360p_ti2va",
+          "path": "test-cases/mova_360p_ti2va/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "lingbot-video-moe-30b-a3b",
+      "organization": "robbyant",
+      "name": "lingbot-video-moe-30b-a3b",
+      "canonical": "robbyant/lingbot-video-moe-30b-a3b",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "lingbot_video_moe_t2v",
+          "path": "test-cases/lingbot_video_moe_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "sensenova-u1-5-8b-mot",
+      "organization": "sensenova",
+      "name": "SenseNova-U1.5-8B-MoT",
+      "canonical": "sensenova/SenseNova-U1.5-8B-MoT",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sensenova_u15_t2i_1024",
+          "path": "test-cases/sensenova_u15_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "stable-diffusion-3-medium",
+      "organization": "stabilityai",
+      "name": "stable-diffusion-3-medium",
+      "canonical": "stabilityai/stable-diffusion-3-medium",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sd3_medium_t2i_1024",
+          "path": "test-cases/sd3_medium_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "stable-diffusion-3-medium-diffusers",
+      "organization": "stabilityai",
+      "name": "stable-diffusion-3-medium-diffusers",
+      "canonical": "stabilityai/stable-diffusion-3-medium-diffusers",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sd3_medium_diffusers_t2i_1024",
+          "path": "test-cases/sd3_medium_diffusers_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "stable-diffusion-3-5-large",
+      "organization": "stabilityai",
+      "name": "stable-diffusion-3.5-large",
+      "canonical": "stabilityai/stable-diffusion-3.5-large",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sd35_large_t2i_1024",
+          "path": "test-cases/sd35_large_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "stable-diffusion-3-5-medium",
+      "organization": "stabilityai",
+      "name": "stable-diffusion-3.5-medium",
+      "canonical": "stabilityai/stable-diffusion-3.5-medium",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "sd35_medium_t2i_1024",
+          "path": "test-cases/sd35_medium_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "hunyuanimage-3-0",
+      "organization": "tencent",
+      "name": "HunyuanImage-3.0",
+      "canonical": "tencent/HunyuanImage-3.0",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "hunyuan_image_30_t2i_1024",
+          "path": "test-cases/hunyuan_image_30_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "hunyuanimage-3-0-instruct",
+      "organization": "tencent",
+      "name": "HunyuanImage-3.0-Instruct",
+      "canonical": "tencent/HunyuanImage-3.0-Instruct",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "hunyuan_image_30_instruct_t2i_1024",
+          "path": "test-cases/hunyuan_image_30_instruct_t2i_1024/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "hy-nomas",
+      "organization": "tencent",
+      "name": "Hy-Nomas",
+      "canonical": "tencent/Hy-Nomas",
+      "task": "text-to-video",
+      "test_cases": [
+        {
+          "id": "hy_nomas_t2v",
+          "path": "test-cases/hy_nomas_t2v/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "wan2-1-fun-1-3b-inp-diffusers",
+      "organization": "weizhou03",
+      "name": "Wan2.1-Fun-1.3B-InP-Diffusers",
+      "canonical": "weizhou03/Wan2.1-Fun-1.3B-InP-Diffusers",
+      "task": "image-to-video",
+      "test_cases": [
+        {
+          "id": "wan21_fun_13b_inp_t2v_480p",
+          "path": "test-cases/wan21_fun_13b_inp_t2v_480p/test-case.json"
+        }
+      ]
+    },
+    {
+      "id": "glm-image",
+      "organization": "zai-org",
+      "name": "GLM-Image",
+      "canonical": "zai-org/GLM-Image",
+      "task": "text-to-image",
+      "test_cases": [
+        {
+          "id": "glm_image_t2i_1024",
+          "path": "test-cases/glm_image_t2i_1024/test-case.json"
+        }
+      ]
+    }
+  ]
 }
